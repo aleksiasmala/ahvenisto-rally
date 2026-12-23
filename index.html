@@ -12,6 +12,7 @@
 </head>
 <body data-s="load">
 <canvas id="view" aria-label="Game view"></canvas>
+<p id="fps" aria-hidden="true" hidden></p>
 
 <section id="load">
   <h1>Ahvenisto Rally</h1>
@@ -45,7 +46,7 @@
       <button id="go" class="go">Start stage</button>
     </div>
     <details><summary>Controls and credits</summary><div class="cols">
-      <p data-tr="help-keys"><b>Keyboard</b> Arrow keys or WASD to drive, Space for handbrake, C for camera, R to recover, Esc to pause. Q and E shift when the gearbox is manual.</p>
+      <p data-tr="help-keys"><b>Keyboard</b> Arrow keys or WASD to drive, Space for handbrake, C for camera, R to recover, F for the FPS counter, Esc to pause. Q and E shift when the gearbox is manual.</p>
       <p data-tr="help-pad"><b>Controller</b> Right trigger throttle, left trigger brake, left stick steer, Cross or A handbrake, Triangle or Y camera, shoulder buttons shift.</p>
       <p data-tr="help-touch" class="touch-only"><b>Touch</b> Choose the steering here or during a pause. Buttons: arrows and pedals. Stick: press the circle and slide up for throttle, down for brake and sideways to steer. Tilt: hold the phone sideways and turn it like a steering wheel, with the pedals under your thumbs.</p>
       <p data-tr="help-data"><b>Data</b> Ahvenisto layout and buildings © OpenStreetMap contributors (ODbL). Heights from ArcticDEM, Polar Geospatial Center, through Mapzen terrain tiles. Pinsiö contains data from the National Land Survey of Finland Topographic Database, elevation model and orthophotos 12/2026 (CC BY 4.0), and the Multi-source National Forest Inventory Raster Maps of 2023, © Natural Resources Institute Finland, 2023 (CC BY 4.0), all simplified and reshaped. House colours and yards there are invented. Scanned trees, rocks, skies and materials from Poly Haven (CC0). Spectators from Microsoft Rocketbox, Copyright (c) 2020 Microsoft (MIT license). Car body based on “Car Concept” from the Khronos glTF Sample Assets (CC BY 4.0), reshaped, simplified and repainted, with its logos removed. Crews and sponsors are invented. Not affiliated with the circuit. The real Pinsiö roads are public village roads: race here, not there.</p>
@@ -74,6 +75,7 @@
     <div class="seg" data-opt="voice" role="group" aria-label="Co-driver"><span>Co-driver</span><button data-v="fi" id="vo-fi">Suomi</button><button data-v="en" id="vo-en">English</button><button data-v="off" id="vo-off">Silent</button></div>
     <div class="seg" data-opt="vol" role="group" aria-label="Volume"><span>Volume</span><button data-v="0" id="vl-0">Off</button><button data-v="0.4" id="vl-1" data-tr="vol-low">Low</button><button data-v="0.8" id="vl-2">Full</button></div>
     <div class="seg" data-opt="ghost" role="group" aria-label="Rival ghost"><span>Rival ghost</span><button data-v="1" id="gh-1">On</button><button data-v="0" id="gh-0">Off</button></div>
+    <div class="seg" data-opt="fps" role="group" aria-label="FPS counter"><span>FPS counter</span><button data-v="1" id="fp-1">On</button><button data-v="0" id="fp-0">Off</button></div>
   </div>
 </section>
 

@@ -7,6 +7,8 @@ h1,h2{font-family:var(--cond);font-weight:800;line-height:1;margin:0;letter-spac
 button{font:600 16px/1 Saira,system-ui,sans-serif;color:var(--ink);background:var(--glass);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 16px;cursor:pointer;touch-action:manipulation}
 button:hover{border-color:rgba(245,244,239,.55)}button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .go{background:var(--red);border-color:var(--red);font:800 22px/1 var(--cond);min-height:56px;padding:0 34px}.go:hover{background:#ea4330}
+/* fits in the margin above every screen's content */
+#fps{position:fixed;z-index:1;top:2px;left:clamp(16px,2.6vw,40px);font:600 clamp(12px,1.3vw,20px)/1 Saira,system-ui,sans-serif;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #000;pointer-events:none}[data-s=load] #fps{display:none}
 /* loading */
 #load{display:grid;align-content:end;background:linear-gradient(#22302a,#0f1213 78%)}#load h1{font-size:clamp(48px,9vw,128px)}#ltxt{margin-top:14px;color:var(--dim)}#ltxt[data-err]{color:#ffb4a8;max-width:56ch}.track{height:4px;background:var(--line);margin:18px 0 10px}#bar{height:100%;width:0;background:var(--red)}#pct{font-variant-numeric:tabular-nums}
 /* menu */

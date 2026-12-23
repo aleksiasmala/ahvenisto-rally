@@ -41,6 +41,7 @@ Then open http://localhost:8000. You need a browser with WebGL2 and an internet 
 | Camera | C | Triangle or Y |
 | Recover (3 second penalty) | R | |
 | Pause | Esc | |
+| FPS counter, also in the pause menu | F | |
 | Shift, manual gearbox | Q / E | Shoulder buttons |
 
 Touch screens have three ways to steer. Choose one in the menu or during a pause; the game remembers it.
