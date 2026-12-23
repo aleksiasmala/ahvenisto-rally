@@ -1,6 +1,6 @@
 // Change the graphics level back and forth with the real buttons, starting from Low, on both tracks and in the middle of a stage.
-// Checks that every level draws without errors, that Overkill gets its extra trees, shadows and full resolution,
-// and that nothing of it stays behind or piles up in memory.
+// Checks that every level draws without errors and gets the trees, shadows and resolution its settings ask for,
+// and that nothing of Overkill stays behind or piles up in memory.
 const g = await boot({ track: args.track ?? 0, cond: args.cond ?? 1, quality: 0 }),
   $ = (id) => document.getElementById(id),
   G = g.gfx,
@@ -11,17 +11,19 @@ dot.canvas.width = 64;
 dot.canvas.height = 36;
 const draw = async (level, where) => {
   g.opt.quality !== level && $('q-' + level).click();
+  await g.work;
   for (let i = 0; i < 100 && level > 0 && !near(); i++) await wait(100);
+  await g.work;
   await wait(30);
   G.cut = true;
   for (let i = 0; i < 5; i++) g.tick(1 / 60);
-  const over = level > 3,
+  const Q = LookLib.level(level),
     say = (t) => fail(`${where}, level ${level}: ${t}`);
   if ($('q-' + level).getAttribute('aria-pressed') !== 'true') await say('the button is not marked');
-  if (G.sun.length !== (over ? 4 : 3)) await say(G.sun.length + ' sun shadows');
+  if (G.sun.length !== (Q.shd > 517 ? 4 : 3)) await say(G.sun.length + ' sun shadows');
   if (level > 0 && !near()) await say('no 3D trees');
   const mid = near() ? near().reduce((s, n) => s + (n.mid ? n.mid.g[0].instanceCount : 0), 0) : 0;
-  if (over !== mid > 0) await say(mid + ' trees in the second ring');
+  if (Q.mid > 0 !== mid > 0) await say(mid + ' trees in the second ring');
   const e = gl.getError();
   if (e) await say('WebGL error ' + e);
   dot.drawImage(G.r.domElement, 0, 0, 64, 36);
@@ -30,14 +32,15 @@ const draw = async (level, where) => {
     dark = 0;
   for (let i = 0; i < p.length; i += 4) (sum += p[i + 1]), (dark += p[i] + p[i + 1] + p[i + 2] === 0);
   if (sum / 2304 < 25 || dark > 4) await say(`the picture is broken: mean ${(sum / 2304).toFixed(0)}, ${dark} black points`);
-  // a slow computer lowers the resolution on the other levels only
+  // a slow computer lowers the resolution, except on Overkill
   const scale = G.scale;
   g.an = 100;
   g.tried = null;
   g.ft = 40;
   g.adapt(0.04);
-  if (G.scale < scale !== !over) await say(`resolution went from ${scale} to ${G.scale}`);
+  if (G.scale < scale !== !!Q.hold) await say(`resolution went from ${scale} to ${G.scale}`);
   g.resize();
+  if (G.scale !== Q.res / 100) await say('the resolution did not come back');
   const m = G.r.info.memory;
   return [m.textures, m.geometries];
 };

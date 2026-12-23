@@ -50,6 +50,10 @@ Touch screens have three ways to steer. Choose one in the menu or during a pause
 - **Stick**: press the circle and slide the finger up for throttle, down for brake and sideways to steer
 - **Tilt**: hold the phone sideways and turn it like a steering wheel, with the pedals under your thumbs. Browsers give tilt readings only to pages opened over HTTPS
 
+## Graphics
+
+There are five levels, from Low to Overkill. **Adjust** in the menu and **Advanced graphics** in the pause menu open every setting behind them, such as the view distances of trees, grass and shadows. The picture changes as you move them, and your own settings are kept as a sixth level, Custom.
+
 ## Files
 
 | Path | Contents |
@@ -63,7 +67,8 @@ Touch screens have three ways to steer. Choose one in the menu or during a pause
 | `js/world.js`, `js/country.js` | Scenery: Ahvenisto, and the Pinsiö fields, farms and forest |
 | `js/flora.js` | Trees, grass and flowers |
 | `js/gfx.js`, `js/fx.js` | Rendering, dust, spray and weather |
-| `js/overkill.js` | The Overkill graphics level: soft shadows, ambient occlusion with bounced light, contact shadows and temporal anti-aliasing |
+| `js/look.js` | Graphics settings: what each level sets, and the panel where every setting can be changed |
+| `js/overkill.js` | The heavier effects: soft shadows, ambient occlusion with bounced light, contact shadows and temporal anti-aliasing |
 | `js/car.js`, `js/classics.js` | The modern car and what all cars share, and the two older cars |
 | `js/audio.js` | Sound, with an engine voice for each car |
 | `data/`, `tex/` | Track data, models and textures |

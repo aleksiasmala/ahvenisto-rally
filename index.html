@@ -13,6 +13,7 @@
 <body data-s="load">
 <canvas id="view" aria-label="Game view"></canvas>
 <p id="fps" aria-hidden="true" hidden></p>
+<p id="busy" role="status" hidden></p>
 
 <section id="load">
   <h1>Ahvenisto Rally</h1>
@@ -34,12 +35,13 @@
     <div id="conds" class="tiles" role="group" aria-label="Stage conditions"></div>
     <div class="row" id="cars">
       <div class="seg" data-opt="car" role="group" aria-label="Car"><span>Car</span><button data-v="modern" id="car-modern">Modern</button><button data-v="groupb" id="car-groupb">Group B 1985</button><button data-v="group4" id="car-group4">Group 4 1978</button></div>
+      <div class="seg" data-opt="livery" role="group" aria-label="Livery"><span>Livery</span><button data-v="0" id="liv-0">Harju</button><button data-v="1" id="liv-1">Kelo</button><button data-v="2" id="liv-2">Suopursu</button></div>
       <p id="m-car"></p>
     </div>
     <div class="row">
       <div class="seg" data-opt="laps" role="group" aria-label="Laps"><span>Laps</span><button data-v="1" id="laps-1">1</button><button data-v="2" id="laps-2">2</button><button data-v="3" id="laps-3">3</button></div>
-      <div class="seg" data-opt="livery" role="group" aria-label="Livery"><span>Livery</span><button data-v="0" id="liv-0">Harju</button><button data-v="1" id="liv-1">Kelo</button><button data-v="2" id="liv-2">Suopursu</button></div>
-      <div class="seg" data-opt="quality" role="group" aria-label="Graphics"><span>Graphics</span><button data-v="0" id="q-0">Low</button><button data-v="1" id="q-1">Medium</button><button data-v="2" id="q-2">High</button><button data-v="3" id="q-3">Ultra</button><button data-v="4" id="q-4">Overkill</button></div>
+      <div class="seg" data-opt="quality" role="group" aria-label="Graphics"><span>Graphics</span><button data-v="0" id="q-0">Low</button><button data-v="1" id="q-1">Medium</button><button data-v="2" id="q-2">High</button><button data-v="3" id="q-3">Ultra</button><button data-v="4" id="q-4">Overkill</button><button data-v="5" id="q-5" hidden>Custom</button></div>
+      <button class="adv" id="adv" aria-label="Advanced graphics">Adjust</button>
       <div class="seg touch-only" data-opt="ctl" role="group" aria-label="Touch steering"><span>Steering</span><button data-v="buttons" id="ct-buttons">Buttons</button><button data-v="stick" id="ct-stick">Stick</button><button data-v="tilt" id="ct-tilt">Tilt</button></div>
       <p class="tiltnote" role="status" hidden>No tilt readings from this phone or browser, so the buttons are in use.</p>
       <dl><div><dt>Distance</dt><dd id="m-len"></dd></div><div><dt>Rival time</dt><dd id="m-rival"></dd></div></dl>
@@ -67,7 +69,7 @@
 <section id="pause" hidden>
   <div class="panel">
     <h2>Paused</h2>
-    <button id="resume" class="go">Continue</button><button id="restart">Restart stage</button><button id="quit">Back to menu</button>
+    <button id="resume" class="go">Continue</button><button id="restart">Restart stage</button><button class="adv" id="p-adv">Advanced graphics</button><button id="quit">Back to menu</button>
     <div class="seg touch-only" data-opt="ctl" role="group" aria-label="Touch steering"><span>Steering</span><button data-v="buttons" id="cp-buttons">Buttons</button><button data-v="stick" id="cp-stick">Stick</button><button data-v="tilt" id="cp-tilt">Tilt</button></div>
     <p class="tiltnote" role="status" hidden>No tilt readings from this phone or browser, so the buttons are in use.</p>
     <div class="seg" data-opt="assist" role="group" aria-label="Driving assists"><span>Assists</span><button data-v="1" id="as-1">On</button><button data-v="0" id="as-0">Off</button></div>
@@ -76,6 +78,15 @@
     <div class="seg" data-opt="vol" role="group" aria-label="Volume"><span>Volume</span><button data-v="0" id="vl-0">Off</button><button data-v="0.4" id="vl-1" data-tr="vol-low">Low</button><button data-v="0.8" id="vl-2">Full</button></div>
     <div class="seg" data-opt="ghost" role="group" aria-label="Rival ghost"><span>Rival ghost</span><button data-v="1" id="gh-1">On</button><button data-v="0" id="gh-0">Off</button></div>
     <div class="seg" data-opt="fps" role="group" aria-label="FPS counter"><span>FPS counter</span><button data-v="1" id="fp-1">On</button><button data-v="0" id="fp-0">Off</button></div>
+  </div>
+</section>
+
+<section id="look" hidden>
+  <div class="panel">
+    <header><h2>Advanced graphics</h2><p id="lk-fps" aria-hidden="true"></p><button id="lk-close" class="go">Done</button></header>
+    <div class="seg" data-opt="quality" role="group" aria-label="Graphics level"><button data-v="0" id="l-0">Low</button><button data-v="1" id="l-1">Medium</button><button data-v="2" id="l-2">High</button><button data-v="3" id="l-3">Ultra</button><button data-v="4" id="l-4">Overkill</button><button data-v="5" id="l-5" hidden>Custom</button></div>
+    <p class="hint">A level sets everything below. Your own changes are kept as the level Custom.</p>
+    <div id="lk-list"></div>
   </div>
 </section>
 
@@ -89,6 +100,7 @@
 
 <script src="js/lang.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script src="js/look.js"></script>
 <script src="js/track.js"></script>
 <script src="js/physics.js"></script>
 <script src="js/gfx.js"></script>

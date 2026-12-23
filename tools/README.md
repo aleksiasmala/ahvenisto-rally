@@ -14,7 +14,7 @@ Downloads, pictures and other temporary files go to `tools/work/`, which git ign
 ## Tests
 
 ```sh
-npm run check    # everything that can pass or fail, about seven minutes
+npm run check    # everything that can pass or fail, about nine minutes
 npm run laps     # rival laps only, no browser, a few seconds
 ```
 
@@ -24,6 +24,7 @@ npm run laps     # rival laps only, no browser, a few seconds
 - nothing solid stands on the road and no brook runs over it
 - the engine of every car stays louder than the ground and the wind at every speed
 - every text has a Finnish translation that fits its place, and changing the language works
+- every graphics level and every single setting of the graphics panel draws without errors, in the menu and during a stage
 - changing track, season and car in the menu works, a failed download is handled, and memory does not grow
 - the stick and the tilt steering give the right values, and the buttons take over when a phone gives no tilt readings
 - simulated stick and tilt players finish a stage on both tracks

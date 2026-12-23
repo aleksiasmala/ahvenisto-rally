@@ -1,6 +1,6 @@
 // Real frame rate at places along the lap: every frame waits for the GPU. Run it alone, with --size 1920x1167 for a 1080p view.
-// args: track, cond, q, at [metres, ...], ms per place
-const g = await boot({ track: args.track ?? 1, cond: args.cond ?? 0, quality: args.q ?? 2 });
+// args: track, cond, q, look {setting: value} on top of that level, at [metres, ...], ms per place
+const g = await boot({ track: args.track ?? 1, cond: args.cond ?? 0, quality: args.look ? LookLib.CUSTOM : args.q ?? 2, look: args.look && { ...LookLib.level(args.q ?? 2), ...args.look } });
 const gl = g.gfx.r.getContext(),
   px = new Uint8Array(4),
   view = document.getElementById('view');
