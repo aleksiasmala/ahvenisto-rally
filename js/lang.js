@@ -35,7 +35,7 @@
     'Gold': 'Kultaa', 'Silver': 'Hopeaa', 'Bronze': 'Pronssia', 'Finished': 'Maalissa', '{0} lap': '{0} kierros', '{0} laps': '{0} kierrosta', 'Previous best': 'Edellinen ennätys', 'Penalties': 'Rangaistukset', 'None': 'Ei yhtään', 'Top speed': 'Huippunopeus', 'Drive again': 'Aja uudelleen',
     'Nothing left to win here. Try another surface.': 'Täällä ei ole enää voitettavaa. Kokeile toista keliä.', 'Gold needs {0}': 'Kultaan tarvitaan {0}', 'Silver needs {0}': 'Hopeaan tarvitaan {0}', 'Bronze needs {0}': 'Pronssiin tarvitaan {0}',
   };
-  const SAME = new Set(['Ahvenisto Rally', 'Harju', 'Kelo', 'Suopursu', 'Suomi', 'English', 'Ultra', 'km/h']);
+  const SAME = new Set(['Ahvenisto Rally', 'Harju', 'Kelo', 'Suopursu', 'Suomi', 'English', 'Ultra', 'Overkill', 'km/h']);
   const L = (window.LangLib = { id: 'en', missing: new Set(), keys: Object.keys(FI) });
   const find = k => { if (L.id !== 'fi') return null; const v = FI[k]; if (v == null && !SAME.has(k) && /\p{L}{2}/u.test(k)) L.missing.add(k); return v; };
   L.tr = (k, ...a) => (find(k) ?? k).replace(/\{(\d)\}/g, (_, i) => a[i]);

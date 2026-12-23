@@ -23,8 +23,10 @@ const players = {
   },
 };
 if (args.ctl) document.body.classList.add('touch');
-if (args.ctl === 'tilt') setTimeout(() => players.tilt({ steer: 0, thr: 0, brk: 0 }), 300);
+// a phone sends readings all the time
+const sensor = args.ctl === 'tilt' && setInterval(() => players.tilt({ steer: 0, thr: 0, brk: 0 }), 50);
 await g.startStage();
+clearInterval(sensor);
 if (args.ctl && g.touch.mode !== args.ctl) return fail(`${args.ctl} steering is not in use`);
 if (args.ctl === 'stick') pointer(document.getElementById('stick'), 'pointerdown');
 g.gfx.render = g.probe = g.world.update = g.fx.update = () => {};

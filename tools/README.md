@@ -14,7 +14,7 @@ Downloads, pictures and other temporary files go to `tools/work/`, which git ign
 ## Tests
 
 ```sh
-npm run check    # everything that can pass or fail, about five minutes
+npm run check    # everything that can pass or fail, about seven minutes
 npm run laps     # rival laps only, no browser, a few seconds
 ```
 
