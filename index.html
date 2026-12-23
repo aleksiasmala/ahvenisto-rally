@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ahvenisto Rally</title>
-<meta name="claude:search" content="A 3D rally driving game on the real layout of the Ahvenisto motor circuit in Hämeenlinna, Finland. The player drives timed stages on gravel, dry asphalt, night rain or snow against a rival ghost, with pace notes, replays and medals. Photographic forest, dust, wet reflections and low sun, in the style of a console racing or WRC game. Keyboard, gamepad and touch.">
+<meta name="claude:search" content="A 3D rally driving game on the real layout of the Ahvenisto motor circuit in Hämeenlinna, Finland. The player drives timed stages on gravel, dry asphalt, night rain or snow against a rival ghost, in a modern rally car, a Group B style turbo car or a rear-wheel-drive Group 4 style car, with pace notes, replays and medals. Photographic forest, dust, wet reflections and low sun, in the style of a console racing or WRC game. Keyboard, gamepad and touch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600&family=Saira+Semi+Condensed:wght@600;700;800;900&display=swap">
@@ -31,6 +31,10 @@
   </header>
   <div class="foot">
     <div id="conds" class="tiles" role="group" aria-label="Stage conditions"></div>
+    <div class="row" id="cars">
+      <div class="seg" data-opt="car" role="group" aria-label="Car"><span>Car</span><button data-v="modern" id="car-modern">Modern</button><button data-v="groupb" id="car-groupb">Group B 1985</button><button data-v="group4" id="car-group4">Group 4 1978</button></div>
+      <p id="m-car"></p>
+    </div>
     <div class="row">
       <div class="seg" data-opt="laps" role="group" aria-label="Laps"><span>Laps</span><button data-v="1" id="laps-1">1</button><button data-v="2" id="laps-2">2</button><button data-v="3" id="laps-3">3</button></div>
       <div class="seg" data-opt="livery" role="group" aria-label="Livery"><span>Livery</span><button data-v="0" id="liv-0">Harju</button><button data-v="1" id="liv-1">Kelo</button><button data-v="2" id="liv-2">Suopursu</button></div>
@@ -86,6 +90,7 @@
 <script src="js/road.js"></script>
 <script src="js/country.js"></script>
 <script src="js/car.js"></script>
+<script src="js/classics.js"></script>
 <script src="js/fx.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/game.js"></script>

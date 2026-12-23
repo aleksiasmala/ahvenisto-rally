@@ -1,8 +1,8 @@
 // Take pictures of the game.
-// args: track 0 Ahvenisto, 1 Pinsiö | cond 0-3 | q quality 0-3 | cam camera | name file prefix | menu true
+// args: track 0 Ahvenisto, 1 Pinsiö | cond 0-3 | car modern, groupb, group4 | livery 0-2 | q quality 0-3 | cam camera | name file prefix | menu true
 //       at [[metres along the track, metres to the side, camera], ...]
 //       free [[x, y, z, target x, y, z, field of view], ...] with y as height above the ground
-const g = await boot({ track: args.track ?? 1, cond: args.cond ?? 0, quality: args.q ?? 2, cam: args.cam ?? 0 });
+const g = await boot({ track: args.track ?? 1, cond: args.cond ?? 0, quality: args.q ?? 2, cam: args.cam ?? 0, car: args.car || 'modern', livery: args.livery || 0 });
 const name = args.name || 'shot',
   view = document.getElementById('view');
 const frames = (n) => {

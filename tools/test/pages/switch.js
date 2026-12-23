@@ -1,4 +1,4 @@
-// Change track and season with the real menu buttons, first with a broken connection.
+// Change track, season and car with the real menu buttons, first with a broken connection.
 // The number of textures may grow during the first two rounds, while everything loads once, but not after that.
 const g = await boot({ track: 0, cond: 3, quality: 1 }),
   $ = (id) => document.getElementById(id);
@@ -29,7 +29,7 @@ const rounds = async (buttons) => {
   for (let r = 0; r < 3; r++)
     for (const id of buttons) {
       await click(id);
-      if (id !== 'track-' + g.T.id && id !== 'cond-' + g.C.id) await fail(id + ' was not loaded');
+      if (!['track-' + g.T.id, 'cond-' + g.C.id, 'car-' + g.car.K.id].includes(id)) await fail(id + ' was not loaded');
       if (r === 0) await start();
       count.push(g.gfx.r.info.memory.textures);
     }
@@ -39,3 +39,4 @@ const rounds = async (buttons) => {
 };
 await rounds(['track-pin', 'track-ahv']);
 await rounds(['cond-gravel', 'cond-snow']);
+await rounds(['car-groupb', 'car-group4', 'car-modern']);

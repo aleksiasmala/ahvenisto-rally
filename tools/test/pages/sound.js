@@ -1,25 +1,29 @@
-// Loudness of each sound layer by speed, in dB(A). The ground and the wind together must stay below the engine.
+// Loudness of each sound layer by speed, in dB(A), for every car. The ground and the wind together must stay below the engine.
 const SR = 44100,
   N = 4096,
-  LAYERS = ['engine', 'gravel', 'snowS', 'road', 'wind'];
+  LAYERS = ['gravel', 'snowS', 'road', 'wind'];
 const weight = (f) => {
   const q = f * f;
   return (1.2589 * 12194 ** 2 * q * q) / ((q + 20.6 ** 2) * Math.sqrt((q + 107.7 ** 2) * (q + 737.9 ** 2)) * (q + 12194 ** 2));
 };
-const render = async (layer, kmh, kind) => {
+// the gear with the highest engine speed below the shift point, and the engine speed in it
+const revs = (K, v) => {
+  const at = K.gears.slice(1).map((g) => ((v / K.r) * g * K.final * 30) / Math.PI);
+  return at.find((r) => r < K.up) ?? at.at(-1);
+};
+const render = async (layer, kmh, kind, id) => {
   const c = new OfflineAudioContext(1, SR * 3, SR),
     a = new AudioLib.Audio2();
   a.c = c;
+  a.tune(id);
   a.on = true;
   a.build(c);
   a.set = (p, v) => (p.value = v);
-  const v = kmh / 3.6,
-    gear = [14, 22, 31, 99].findIndex((m) => v < m),
-    rpm = (7000 * v) / [16, 24, 33, 44][gear];
+  const v = kmh / 3.6;
   a.pt = 0.8;
   a.tick(
     {
-      rpm: Math.max(2500, Math.min(7200, rpm)),
+      rpm: revs(PhysLib.CARS[id], v),
       thr: 0.8,
       speed: v,
       shift: 0,
@@ -73,11 +77,17 @@ const power = (x) => {
   return (P / n / (N * N)) * 5.34;
 };
 const dB = (p) => (10 * Math.log10(p)).toFixed(1);
+const speeds = [40, 80, 120, 160],
+  engine = {};
+for (const id in PhysLib.CARS) {
+  engine[id] = await Promise.all(speeds.map(async (kmh) => power(await render('engine', kmh, 0, id))));
+  console.log(`${id}: engine ` + speeds.map((kmh, i) => `${dB(engine[id][i])} at ${kmh} km/h`).join(', '));
+}
 for (const [name, kind] of Object.entries({ gravel: 1, asphalt: 0, snow: 2 }))
-  for (const kmh of [40, 80, 120, 160]) {
+  for (const [i, kmh] of speeds.entries()) {
     const p = {};
-    for (const k of LAYERS) p[k] = power(await render(k, kmh, kind));
-    const rest = LAYERS.slice(1).reduce((s, k) => s + p[k], 0);
+    for (const k of LAYERS) p[k] = power(await render(k, kmh, kind, 'modern'));
+    const rest = LAYERS.reduce((s, k) => s + p[k], 0);
     console.log(
       `${name} ${kmh} km/h: ` +
         LAYERS.filter((k) => p[k] > 1e-7)
@@ -86,5 +96,5 @@ for (const [name, kind] of Object.entries({ gravel: 1, asphalt: 0, snow: 2 }))
         `; ground and wind ${dB(rest)}`,
     );
     // the engine level wobbles by about 1 dB from run to run
-    if (rest * 1.26 > p.engine) await fail(`${name} ${kmh} km/h: ground and wind are less than 1 dB below the engine`);
+    for (const id in engine) if (rest * 1.26 > engine[id][i]) await fail(`${id}, ${name} ${kmh} km/h: ground and wind are less than 1 dB below the engine`);
   }

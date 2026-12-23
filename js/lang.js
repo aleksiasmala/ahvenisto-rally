@@ -14,6 +14,11 @@
     'Midsummer gravel': 'Juhannuksen sora', 'July tarmac': 'Heinäkuun asfaltti', 'July gravel': 'Heinäkuun sora', 'October night rain': 'Lokakuun yösade', 'January snow': 'Tammikuun lumi',
     'Loose surface, sun on the horizon': 'Irtosoraa, aurinko horisontissa', 'Dry asphalt, the fastest set-up': 'Kuiva asfaltti, nopein keli', 'Standing water, lamps on': 'Vettä radalla, valot päällä', 'Studded tyres, snowbanks both sides': 'Nastarenkaat, lumivallit molemmin puolin',
     'Low sun over uncut hay': 'Matala aurinko heinäpeltojen yllä', 'Dry and dusty, barley turning gold': 'Kuivaa ja pölyistä, ohra kellastuu', 'Wet gravel and no street lights': 'Märkää soraa, ei katuvaloja', 'Ploughed road, white fields': 'Aurattu tie, valkoiset pellot',
+    // cars
+    'Car': 'Auto', 'Modern': 'Moderni', 'Group B 1985': 'B-ryhmä 1985', 'Group 4 1978': 'Ryhmä 4 1978',
+    'Four-wheel drive, 415 hp. Grips well and forgives mistakes.': 'Neliveto, 415 hv. Pitää hyvin ja antaa virheet anteeksi.',
+    'Four-wheel drive, 540 hp. Short and restless, and the turbo wakes up late.': 'Neliveto, 540 hv. Lyhyt ja levoton, ja turbo herää myöhään.',
+    'Rear-wheel drive, 270 hp. Light, revs high and corners sideways.': 'Takaveto, 270 hv. Kevyt ja kierrosherkkä, menee mutkat sivuttain.',
     // menu
     'Language': 'Kieli', 'Track': 'Rata', 'Stage conditions': 'Keli', 'Laps': 'Kierrokset', 'Livery': 'Väritys', 'Graphics': 'Grafiikka', 'Low': 'Matala', 'Medium': 'Keskitaso', 'High': 'Korkea', 'Distance': 'Matka', 'Rival time': 'Vastustajan aika', 'Start stage': 'Aja erikoiskoe', 'Best {0}': 'Ennätys {0}', 'No time yet': 'Ei vielä aikaa', 'Controls and credits': 'Ohjaus ja tekijät',
     'help-keys': '<b>Näppäimistö</b> Aja nuolinäppäimillä tai WASD-näppäimillä. Välilyönti on käsijarru, C vaihtaa kameraa, R palauttaa auton radalle ja Esc pysäyttää pelin. Q ja E vaihtavat vaihdetta, kun vaihteisto on manuaalinen.',

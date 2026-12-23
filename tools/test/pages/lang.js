@@ -32,6 +32,12 @@ $('lang-fi').click();
 if (visible() !== fi) await fail('the menu differs after a round trip to English');
 await click('track-pin');
 await look('menu, Pinsiö');
+// the rest of the walk is in the car with the longest name
+for (const id of ['group4', 'groupb']) {
+  await click('car-' + id);
+  if (g.car.K.id !== id || g.phys.K.id !== id) await fail(id + ' was not chosen');
+  await look('menu, ' + id);
+}
 
 await g.startStage();
 g.cd = 0.01;

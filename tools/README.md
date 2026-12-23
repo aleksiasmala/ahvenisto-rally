@@ -14,24 +14,27 @@ Downloads, pictures and other temporary files go to `tools/work/`, which git ign
 ## Tests
 
 ```sh
-npm run check    # everything that can pass or fail, about two minutes
+npm run check    # everything that can pass or fail, about five minutes
 npm run laps     # rival laps only, no browser, a few seconds
 ```
 
 `check` tests that:
 
-- the rival gets around both tracks on every surface
+- the rival gets around both tracks on every surface in every car
 - nothing solid stands on the road and no brook runs over it
-- the engine stays louder than the ground and the wind at every speed
+- the engine of every car stays louder than the ground and the wind at every speed
 - every text has a Finnish translation that fits its place, and changing the language works
-- changing track and season in the menu works, a failed download is handled, and memory does not grow
-- a simulated keyboard player finishes a full stage on both tracks in all four conditions without hitting anything
+- changing track, season and car in the menu works, a failed download is handled, and memory does not grow
+- a simulated keyboard player finishes a full stage in every car on both tracks in all four conditions without hitting anything
 
 Single page scripts run through `test/browser.js`, which opens the game in a headless Chrome with an empty profile:
 
 ```sh
 # pictures into work/shots: 60 m along the track, and trackside at 2440 m
 node test/browser.js test/pages/shot.js '{"track":1,"cond":1,"at":[[60],[2440,0,3]]}'
+
+# the cars alone in a studio, quick even without a GPU
+node test/browser.js test/pages/car.js '{"cars":["groupb"],"views":["front","rear"]}' --blank
 
 # frame rate at 1080p; run it alone
 node test/browser.js test/pages/fps.js '{"track":1,"cond":0}' --size 1920x1167
@@ -40,7 +43,7 @@ node test/browser.js test/pages/fps.js '{"track":1,"cond":0}' --size 1920x1167
 node test/sheet.js work/sheet.jpg 2 800 406 work/shots/*.jpg
 ```
 
-`track` is 0 for Ahvenisto and 1 for Pinsiö. `cond` is 0 midsummer, 1 July, 2 October rain, 3 January snow. The comment at the top of each script lists its other arguments.
+`track` is 0 for Ahvenisto and 1 for Pinsiö. `cond` is 0 midsummer, 1 July, 2 October rain, 3 January snow. `car` is `modern`, `groupb` or `group4`. The comment at the top of each script lists its other arguments.
 
 Chrome is found automatically. Set `CHROME` to the path of another one. The tests were written in WSL with Chrome for Windows. Chromium for Linux works too, without a GPU as well, but then drawing is slow and `fps.js` tells nothing useful. macOS has not been tried.
 

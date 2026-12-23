@@ -7,6 +7,14 @@ A rally game that runs in the browser, on two real Finnish places:
 
 Each track can be driven in four conditions: midsummer, July, October night rain and January snow. The game is in English and Finnish; it starts in Finnish if the browser does, and the switch is in the top right corner of the menu.
 
+There are three rally cars, all invented. Each has its own handling, engine sound, rival and record times:
+
+| Car | Drive | Power | Character |
+|---|---|---|---|
+| **Modern** | Four-wheel | 415 hp | Grips well and forgives mistakes |
+| **Group B 1985** | Four-wheel, turbo | 540 hp | Short and restless; the turbo wakes up late and all at once |
+| **Group 4 1978** | Rear-wheel, no turbo | 270 hp | Light, revs to 9000 rpm and corners sideways |
+
 ![Pinsiö in July](docs/pinsio-july.webp)
 ![Pinsiö in January](docs/pinsio-january.webp)
 ![Ahvenisto at midsummer](docs/ahvenisto-midsummer.webp)
@@ -44,12 +52,13 @@ Touch screens get on-screen buttons.
 | `index.html`, `css/` | Page, menus and HUD |
 | `js/game.js` | Game loop, menus, conditions, timing and rival |
 | `js/lang.js` | Finnish texts and the language switch. English texts stay where they are used and work as the keys |
-| `js/physics.js` | Car physics and the computer driver |
+| `js/physics.js` | Car physics, the table of cars and the computer driver |
 | `js/track.js`, `js/road.js` | Track geometry: the circuit, and the Pinsiö road that extends it |
 | `js/world.js`, `js/country.js` | Scenery: Ahvenisto, and the Pinsiö fields, farms and forest |
 | `js/flora.js` | Trees, grass and flowers |
 | `js/gfx.js`, `js/fx.js` | Rendering, dust, spray and weather |
-| `js/car.js`, `js/audio.js` | Car model and sound |
+| `js/car.js`, `js/classics.js` | The modern car and what all cars share, and the two older cars |
+| `js/audio.js` | Sound, with an engine voice for each car |
 | `data/`, `tex/` | Track data, models and textures |
 | `tools/` | Tests and the scripts that build the Pinsiö track, see [tools/README.md](tools/README.md) |
 

@@ -1,11 +1,11 @@
 // A keyboard player with a 150 ms reaction time drives a whole stage through the real game loop, with drawing switched off.
-// args: track, cond, laps, skill (1 = the rival's line)
+// args: track, cond, car, laps, skill (1 = the rival's line)
 const laps = args.laps || 1,
   skill = args.skill || 0.86;
-const g = await boot({ track: args.track ?? 1, cond: args.cond ?? 0, quality: 0, laps });
+const g = await boot({ track: args.track ?? 1, cond: args.cond ?? 0, quality: 0, laps, car: args.car || 'modern' });
 await g.startStage();
 g.gfx.render = g.probe = g.world.update = g.fx.update = () => {};
-const driver = new PhysLib.Driver(g.track, g.C.wet, skill),
+const driver = new PhysLib.Driver(g.track, g.C.wet, skill, g.opt.car),
   late = [],
   K = g.keys;
 let recoveries = 0,
@@ -39,7 +39,7 @@ while (g.state === 'count' || g.state === 'race') {
   if (++n > 60 * 420 * laps) break;
   if (n % 2000 === 0) await wait(0);
 }
-const stage = `${g.T.name}, ${g.C.name}`;
+const stage = `${GameLib.CARS[g.opt.car].name}, ${g.T.name}, ${g.C.name}`;
 if (g.state === 'count' || g.state === 'race') return fail(`${stage}: did not finish, stopped at ${Math.round(g.phys.s)} m`);
 const time = GameLib.fmt(g.time + g.pen),
   rival = GameLib.fmt(g.rival.laps[laps - 1]);
