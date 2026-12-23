@@ -1,0 +1,58 @@
+# Ahvenisto Rally
+
+A rally game that runs in the browser, on two real Finnish places:
+
+- **Ahvenisto**: the 2.8 km motor circuit in Hämeenlinna
+- **Pinsiö**: 6.0 km of gravel village roads (Virtasentie, Rajalantie, Pinsiöntie)
+
+Each track can be driven in four conditions: midsummer, July, October night rain and January snow.
+
+![Pinsiö in July](docs/pinsio-july.webp)
+![Pinsiö in January](docs/pinsio-january.webp)
+![Ahvenisto at midsummer](docs/ahvenisto-midsummer.webp)
+
+Play it at https://claude.ai/artifact/WmgaZDQC43RdtfAZsaJT9U
+
+## Run it locally
+
+There is nothing to build or install. The game loads its files over HTTP, so opening `index.html` directly from disk does not work. Start any static web server in this folder instead:
+
+```sh
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000. You need a browser with WebGL2 and an internet connection, because three.js comes from cdnjs.
+
+## Controls
+
+| | Keyboard | Controller |
+|---|---|---|
+| Steer | Arrow keys or A / D | Left stick |
+| Throttle, brake | Arrow keys or W / S | Right and left trigger |
+| Handbrake | Space | Cross or A |
+| Camera | C | Triangle or Y |
+| Recover (3 second penalty) | R | |
+| Pause | Esc | |
+| Shift, manual gearbox | Q / E | Shoulder buttons |
+
+Touch screens get on-screen buttons.
+
+## Files
+
+| Path | Contents |
+|---|---|
+| `index.html`, `css/` | Page, menus and HUD |
+| `js/game.js` | Game loop, menus, conditions, timing and rival |
+| `js/physics.js` | Car physics and the computer driver |
+| `js/track.js`, `js/road.js` | Track geometry: the circuit, and the Pinsiö road that extends it |
+| `js/world.js`, `js/country.js` | Scenery: Ahvenisto, and the Pinsiö fields, farms and forest |
+| `js/flora.js` | Trees, grass and flowers |
+| `js/gfx.js`, `js/fx.js` | Rendering, dust, spray and weather |
+| `js/car.js`, `js/audio.js` | Car model and sound |
+| `data/`, `tex/` | Track data, models and textures |
+
+## Sources and licences
+
+The game uses open data and models from OpenStreetMap, the National Land Survey of Finland, Natural Resources Institute Finland, Poly Haven, Microsoft Rocketbox and Khronos, among others. [LICENSES.txt](LICENSES.txt) lists them all with their terms; keep that file with any copy of the game.
+
+Crews and sponsors are invented. The game is not affiliated with the circuit. The roads in Pinsiö are ordinary public roads, so race only in the game.

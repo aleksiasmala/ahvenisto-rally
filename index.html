@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ahvenisto Rally</title>
+<meta name="claude:search" content="A 3D rally driving game on the real layout of the Ahvenisto motor circuit in Hämeenlinna, Finland. The player drives timed stages on gravel, dry asphalt, night rain or snow against a rival ghost, with pace notes, replays and medals. Photographic forest, dust, wet reflections and low sun, in the style of a console racing or WRC game. Keyboard, gamepad and touch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600&family=Saira+Semi+Condensed:wght@600;700;800;900&display=swap">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body data-s="load">
+<canvas id="view" aria-label="Game view"></canvas>
+
+<section id="load">
+  <h1>Ahvenisto Rally</h1>
+  <p id="ltxt">Loading the forest</p>
+  <div class="track"><div id="bar"></div></div>
+  <p id="pct">0 %</p>
+</section>
+
+<section id="menu" hidden>
+  <header>
+    <div><h1>Ahvenisto Rally</h1><p id="m-text"></p>
+      <div id="tracks" role="group" aria-label="Track"></div></div>
+    <svg id="mm" viewBox="0 0 200 168" aria-hidden="true"></svg>
+  </header>
+  <div class="foot">
+    <div id="conds" class="tiles" role="group" aria-label="Stage conditions"></div>
+    <div class="row">
+      <div class="seg" data-opt="laps" role="group" aria-label="Laps"><span>Laps</span><button data-v="1" id="laps-1">1</button><button data-v="2" id="laps-2">2</button><button data-v="3" id="laps-3">3</button></div>
+      <div class="seg" data-opt="livery" role="group" aria-label="Livery"><span>Livery</span><button data-v="0" id="liv-0">Harju</button><button data-v="1" id="liv-1">Kelo</button><button data-v="2" id="liv-2">Suopursu</button></div>
+      <div class="seg" data-opt="quality" role="group" aria-label="Graphics"><span>Graphics</span><button data-v="0" id="q-0">Low</button><button data-v="1" id="q-1">Medium</button><button data-v="2" id="q-2">High</button><button data-v="3" id="q-3">Ultra</button></div>
+      <dl><div><dt>Distance</dt><dd id="m-len"></dd></div><div><dt>Rival time</dt><dd id="m-rival"></dd></div></dl>
+      <button id="go" class="go">Start stage</button>
+    </div>
+    <details><summary>Controls and credits</summary><div class="cols">
+      <p><b>Keyboard</b> Arrow keys or WASD to drive, Space for handbrake, C for camera, R to recover, Esc to pause. Q and E shift when the gearbox is manual.</p>
+      <p><b>Controller</b> Right trigger throttle, left trigger brake, left stick steer, Cross or A handbrake, Triangle or Y camera, shoulder buttons shift.</p>
+      <p><b>Data</b> Ahvenisto layout and buildings © OpenStreetMap contributors (ODbL). Heights from ArcticDEM, Polar Geospatial Center, through Mapzen terrain tiles. Pinsiö contains data from the National Land Survey of Finland Topographic Database, elevation model and orthophotos 12/2026 (CC BY 4.0), and the Multi-source National Forest Inventory Raster Maps of 2023, © Natural Resources Institute Finland, 2023 (CC BY 4.0), all simplified and reshaped. House colours and yards there are invented. Scanned trees, rocks, skies and materials from Poly Haven (CC0). Spectators from Microsoft Rocketbox, Copyright (c) 2020 Microsoft (MIT license). Car body based on “Car Concept” from the Khronos glTF Sample Assets (CC BY 4.0), reshaped, simplified and repainted, with its logos removed. Crews and sponsors are invented. Not affiliated with the circuit. The real Pinsiö roads are public village roads: race here, not there.</p>
+    </div></details>
+  </div>
+</section>
+
+<section id="hud" hidden>
+  <div class="tl"><span id="lap">Stage time</span><strong id="time">0:00.00</strong><p><span id="h-bl">Rival</span> <b id="h-best"></b></p><p id="h-delta"></p></div>
+  <ol id="notes" aria-label="Pace notes"></ol>
+  <p id="msg" role="status"></p>
+  <svg id="map" viewBox="0 0 200 168" aria-hidden="true"></svg>
+  <div class="br"><div id="inp"><i></i><i></i></div><div class="sp"><strong id="spd">0</strong><span>km/h</span></div><div id="gear">1</div><div id="rev"><i></i></div></div>
+  <div class="pads"><button data-t="l" aria-label="Steer left"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button data-t="r" aria-label="Steer right"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button data-t="h">Hand&shy;brake</button><button data-t="b">Brake</button><button data-t="g">Gas</button></div>
+  <div class="tools"><button id="t-cam">Camera</button><button id="t-reset">Reset</button><button id="t-pause">Pause</button></div>
+</section>
+
+<section id="pause" hidden>
+  <div class="panel">
+    <h2>Paused</h2>
+    <button id="resume" class="go">Continue</button><button id="restart">Restart stage</button><button id="quit">Back to menu</button>
+    <div class="seg" data-opt="assist" role="group" aria-label="Driving assists"><span>Assists</span><button data-v="1" id="as-1">On</button><button data-v="0" id="as-0">Off</button></div>
+    <div class="seg" data-opt="manual" role="group" aria-label="Gearbox"><span>Gearbox</span><button data-v="0" id="gb-0">Automatic</button><button data-v="1" id="gb-1">Manual</button></div>
+    <div class="seg" data-opt="voice" role="group" aria-label="Co-driver"><span>Co-driver</span><button data-v="fi" id="vo-fi">Suomi</button><button data-v="en" id="vo-en">English</button><button data-v="off" id="vo-off">Silent</button></div>
+    <div class="seg" data-opt="vol" role="group" aria-label="Volume"><span>Volume</span><button data-v="0" id="vl-0">Off</button><button data-v="0.4" id="vl-1">Low</button><button data-v="0.8" id="vl-2">Full</button></div>
+    <div class="seg" data-opt="ghost" role="group" aria-label="Rival ghost"><span>Rival ghost</span><button data-v="1" id="gh-1">On</button><button data-v="0" id="gh-0">Off</button></div>
+  </div>
+</section>
+
+<section id="result" hidden>
+  <div class="panel">
+    <p id="r-sub"></p><h2 id="r-medal"></h2><strong id="r-time"></strong>
+    <dl id="r-list"></dl><p id="r-next"></p>
+    <button id="again" class="go">Drive again</button><button id="back">Back to menu</button>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script src="js/track.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/gfx.js"></script>
+<script src="js/flora.js"></script>
+<script src="js/world.js"></script>
+<script src="js/road.js"></script>
+<script src="js/country.js"></script>
+<script src="js/car.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

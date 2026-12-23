@@ -1,0 +1,65 @@
+Third-party material in Ahvenisto Rally
+
+1. Car body
+"Car Concept" from the Khronos glTF Sample Assets
+https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/legalcode
+Changes: reshaped, simplified and repainted, with new wheels, wing, lamps and
+livery. Logos and trademarks removed.
+
+2. Spectators
+Microsoft Rocketbox avatars and animations, rendered to still images
+https://github.com/microsoft/Microsoft-Rocketbox
+
+MIT License
+
+Copyright (c) 2020 Microsoft
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+3. Trees, rocks, skies and ground materials
+Poly Haven, https://polyhaven.com
+License: CC0 1.0
+
+4. Ahvenisto circuit layout and buildings
+(c) OpenStreetMap contributors, https://www.openstreetmap.org/copyright
+License: Open Database License (ODbL) 1.0
+
+5. Ahvenisto terrain heights
+ArcticDEM, Polar Geospatial Center, through Mapzen terrain tiles
+
+6. Pinsio roads, heights, fields, water, power lines and buildings
+Contains data from the National Land Survey of Finland Topographic Database,
+elevation model 2 m and orthophotos 12/2026
+https://www.maanmittauslaitos.fi/en/opendata-licence-cc40
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+Changes: cropped, simplified, resampled and turned into 3D models. Wall
+colours, yards and small details are invented.
+
+7. Pinsio forest
+The Multi-source National Forest Inventory Raster Maps of 2023
+(c) Natural Resources Institute Finland, 2023, https://kartta.luke.fi/
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+Changes: cropped, resampled and used to place single trees.
+
+8. three.js r160
+(c) 2010-2023 three.js authors, MIT License, loaded from cdnjs
