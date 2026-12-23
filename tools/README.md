@@ -25,6 +25,8 @@ npm run laps     # rival laps only, no browser, a few seconds
 - the engine of every car stays louder than the ground and the wind at every speed
 - every text has a Finnish translation that fits its place, and changing the language works
 - changing track, season and car in the menu works, a failed download is handled, and memory does not grow
+- the stick and the tilt steering give the right values, and the buttons take over when a phone gives no tilt readings
+- simulated stick and tilt players finish a stage on both tracks
 - a simulated keyboard player finishes a full stage in every car on both tracks in all four conditions without hitting anything
 
 Single page scripts run through `test/browser.js`, which opens the game in a headless Chrome with an empty profile:
