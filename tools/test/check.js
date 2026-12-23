@@ -1,0 +1,29 @@
+// Run every pass/fail check: rival laps, clear road, menu switching and a full stage on both tracks in all conditions. About two minutes.
+const { spawn } = require('child_process'),
+  path = require('path');
+const run = (label, file, ...a) =>
+  new Promise((done) => {
+    let text = '';
+    const p = spawn(process.execPath, [path.join(__dirname, file), ...a]);
+    p.stdout.on('data', (d) => (text += d));
+    p.stderr.on('data', (d) => (text += d));
+    p.on('close', (code) => {
+      console.log(`${code ? 'FAILED' : 'ok'}  ${label}\n${text.trimEnd().replace(/^/gm, '    ')}`);
+      done(code ? 1 : 0);
+    });
+  });
+const page = (label, name, args, ...a) =>
+  run(label, 'browser.js', path.join(__dirname, 'pages', name + '.js'), JSON.stringify(args), '--size', '900x500', ...a);
+(async () => {
+  let failed = 0;
+  const batch = async (...jobs) => (failed += (await Promise.all(jobs.map((j) => j()))).reduce((a, b) => a + b));
+  await batch(
+    () => run('rival laps', 'laps.js'),
+    () => page('clear road, Ahvenisto', 'clear', { track: 0 }),
+    () => page('clear road, Pinsiö', 'clear', { track: 1 }),
+  );
+  await batch(() => page('menu and track switching', 'switch', {}, '--timeout', '100'));
+  for (const track of [0, 1]) await batch(...[0, 1, 2, 3].map((cond) => () => page('full stage', 'drive', { track, cond })));
+  console.log(failed ? `\n${failed} checks failed` : '\nAll checks passed');
+  process.exit(failed ? 1 : 0);
+})();

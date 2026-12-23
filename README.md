@@ -50,6 +50,7 @@ Touch screens get on-screen buttons.
 | `js/gfx.js`, `js/fx.js` | Rendering, dust, spray and weather |
 | `js/car.js`, `js/audio.js` | Car model and sound |
 | `data/`, `tex/` | Track data, models and textures |
+| `tools/` | Tests and the scripts that build the Pinsiö track, see [tools/README.md](tools/README.md) |
 
 ## Sources and licences
 
