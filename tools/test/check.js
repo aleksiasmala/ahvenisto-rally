@@ -1,4 +1,4 @@
-// Run every pass/fail check: rival laps, clear road, menu switching and a full stage on both tracks in all conditions. About two minutes.
+// Run every pass/fail check: rival laps, clear road, sound levels, menu switching and a full stage on both tracks in all conditions. About two minutes.
 const { spawn } = require('child_process'),
   path = require('path');
 const run = (label, file, ...a) =>
@@ -21,6 +21,7 @@ const page = (label, name, args, ...a) =>
     () => run('rival laps', 'laps.js'),
     () => page('clear road, Ahvenisto', 'clear', { track: 0 }),
     () => page('clear road, Pinsiö', 'clear', { track: 1 }),
+    () => page('sound levels', 'sound', {}),
   );
   await batch(() => page('menu and track switching', 'switch', {}, '--timeout', '100'));
   for (const track of [0, 1]) await batch(...[0, 1, 2, 3].map((cond) => () => page('full stage', 'drive', { track, cond })));

@@ -22,6 +22,7 @@ npm run laps     # rival laps only, no browser, a few seconds
 
 - the rival gets around both tracks on every surface
 - nothing solid stands on the road and no brook runs over it
+- the engine stays louder than the ground and the wind at every speed
 - changing track and season in the menu works, a failed download is handled, and memory does not grow
 - a simulated keyboard player finishes a full stage on both tracks in all four conditions without hitting anything
 

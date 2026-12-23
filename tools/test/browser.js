@@ -13,6 +13,7 @@ const http = require('http'),
   fs = require('fs'),
   os = require('os'),
   path = require('path'),
+  vm = require('vm'),
   { spawn, execFileSync } = require('child_process');
 const { game, work } = require('../lib/paths.js');
 
@@ -31,6 +32,9 @@ if (!script) {
   process.exit(1);
 }
 JSON.parse(args);
+// a typing mistake should show here at once, not as a time-out
+const source = `(async()=>{const args=${args};try{await(async()=>{${fs.readFileSync(script, 'utf8')}\n})()}catch(e){await fail(e.stack||String(e))}await wait(150);fetch('/__done',{method:'POST'})})()`;
+new vm.Script(source, { filename: script });
 fs.mkdirSync(flags.out, { recursive: true });
 
 // ---- Chrome
@@ -146,11 +150,7 @@ const server = http.createServer((q, r) => {
     r.setHeader('cache-control', 'no-store');
     r.end(d);
   };
-  if (p === '/__script.js')
-    return send(
-      TYPES.js,
-      `(async()=>{const args=${args};try{await(async()=>{${fs.readFileSync(script, 'utf8')}\n})()}catch(e){await fail(e.stack||String(e))}await wait(150);fetch('/__done',{method:'POST'})})()`,
-    );
+  if (p === '/__script.js') return send(TYPES.js, source);
   if (p === '/__blank') return send(TYPES.html, `<!DOCTYPE html><meta charset="utf-8"><body>${inject}<script src="/__three.js"></script>${runner}`);
   const file = p === '/__three.js' ? path.join(__dirname, '../node_modules/three/build/three.min.js') : game(p === '/' ? 'index.html' : p);
   if (!file.startsWith(p === '/__three.js' ? __dirname.slice(0, -4) : game()) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
