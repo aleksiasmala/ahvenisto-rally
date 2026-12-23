@@ -24,7 +24,10 @@
   <header>
     <div><h1>Ahvenisto Rally</h1><p id="m-text"></p>
       <div id="tracks" role="group" aria-label="Track"></div></div>
-    <svg id="mm" viewBox="0 0 200 168" aria-hidden="true"></svg>
+    <div class="side">
+      <div class="seg" data-opt="lang" role="group" aria-label="Language"><button data-v="fi" id="lang-fi" lang="fi">Suomi</button><button data-v="en" id="lang-en" lang="en">English</button></div>
+      <svg id="mm" viewBox="0 0 200 168" aria-hidden="true"></svg>
+    </div>
   </header>
   <div class="foot">
     <div id="conds" class="tiles" role="group" aria-label="Stage conditions"></div>
@@ -36,9 +39,9 @@
       <button id="go" class="go">Start stage</button>
     </div>
     <details><summary>Controls and credits</summary><div class="cols">
-      <p><b>Keyboard</b> Arrow keys or WASD to drive, Space for handbrake, C for camera, R to recover, Esc to pause. Q and E shift when the gearbox is manual.</p>
-      <p><b>Controller</b> Right trigger throttle, left trigger brake, left stick steer, Cross or A handbrake, Triangle or Y camera, shoulder buttons shift.</p>
-      <p><b>Data</b> Ahvenisto layout and buildings © OpenStreetMap contributors (ODbL). Heights from ArcticDEM, Polar Geospatial Center, through Mapzen terrain tiles. Pinsiö contains data from the National Land Survey of Finland Topographic Database, elevation model and orthophotos 12/2026 (CC BY 4.0), and the Multi-source National Forest Inventory Raster Maps of 2023, © Natural Resources Institute Finland, 2023 (CC BY 4.0), all simplified and reshaped. House colours and yards there are invented. Scanned trees, rocks, skies and materials from Poly Haven (CC0). Spectators from Microsoft Rocketbox, Copyright (c) 2020 Microsoft (MIT license). Car body based on “Car Concept” from the Khronos glTF Sample Assets (CC BY 4.0), reshaped, simplified and repainted, with its logos removed. Crews and sponsors are invented. Not affiliated with the circuit. The real Pinsiö roads are public village roads: race here, not there.</p>
+      <p data-tr="help-keys"><b>Keyboard</b> Arrow keys or WASD to drive, Space for handbrake, C for camera, R to recover, Esc to pause. Q and E shift when the gearbox is manual.</p>
+      <p data-tr="help-pad"><b>Controller</b> Right trigger throttle, left trigger brake, left stick steer, Cross or A handbrake, Triangle or Y camera, shoulder buttons shift.</p>
+      <p data-tr="help-data"><b>Data</b> Ahvenisto layout and buildings © OpenStreetMap contributors (ODbL). Heights from ArcticDEM, Polar Geospatial Center, through Mapzen terrain tiles. Pinsiö contains data from the National Land Survey of Finland Topographic Database, elevation model and orthophotos 12/2026 (CC BY 4.0), and the Multi-source National Forest Inventory Raster Maps of 2023, © Natural Resources Institute Finland, 2023 (CC BY 4.0), all simplified and reshaped. House colours and yards there are invented. Scanned trees, rocks, skies and materials from Poly Haven (CC0). Spectators from Microsoft Rocketbox, Copyright (c) 2020 Microsoft (MIT license). Car body based on “Car Concept” from the Khronos glTF Sample Assets (CC BY 4.0), reshaped, simplified and repainted, with its logos removed. Crews and sponsors are invented. Not affiliated with the circuit. The real Pinsiö roads are public village roads: race here, not there.</p>
     </div></details>
   </div>
 </section>
@@ -60,7 +63,7 @@
     <div class="seg" data-opt="assist" role="group" aria-label="Driving assists"><span>Assists</span><button data-v="1" id="as-1">On</button><button data-v="0" id="as-0">Off</button></div>
     <div class="seg" data-opt="manual" role="group" aria-label="Gearbox"><span>Gearbox</span><button data-v="0" id="gb-0">Automatic</button><button data-v="1" id="gb-1">Manual</button></div>
     <div class="seg" data-opt="voice" role="group" aria-label="Co-driver"><span>Co-driver</span><button data-v="fi" id="vo-fi">Suomi</button><button data-v="en" id="vo-en">English</button><button data-v="off" id="vo-off">Silent</button></div>
-    <div class="seg" data-opt="vol" role="group" aria-label="Volume"><span>Volume</span><button data-v="0" id="vl-0">Off</button><button data-v="0.4" id="vl-1">Low</button><button data-v="0.8" id="vl-2">Full</button></div>
+    <div class="seg" data-opt="vol" role="group" aria-label="Volume"><span>Volume</span><button data-v="0" id="vl-0">Off</button><button data-v="0.4" id="vl-1" data-tr="vol-low">Low</button><button data-v="0.8" id="vl-2">Full</button></div>
     <div class="seg" data-opt="ghost" role="group" aria-label="Rival ghost"><span>Rival ghost</span><button data-v="1" id="gh-1">On</button><button data-v="0" id="gh-0">Off</button></div>
   </div>
 </section>
@@ -73,6 +76,7 @@
   </div>
 </section>
 
+<script src="js/lang.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
 <script src="js/track.js"></script>
 <script src="js/physics.js"></script>

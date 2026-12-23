@@ -5,7 +5,7 @@ A rally game that runs in the browser, on two real Finnish places:
 - **Ahvenisto**: the 2.8 km motor circuit in Hämeenlinna
 - **Pinsiö**: 6.0 km of gravel village roads (Virtasentie, Rajalantie, Pinsiöntie)
 
-Each track can be driven in four conditions: midsummer, July, October night rain and January snow.
+Each track can be driven in four conditions: midsummer, July, October night rain and January snow. The game is in English and Finnish; it starts in Finnish if the browser does, and the switch is in the top right corner of the menu.
 
 ![Pinsiö in July](docs/pinsio-july.webp)
 ![Pinsiö in January](docs/pinsio-january.webp)
@@ -43,6 +43,7 @@ Touch screens get on-screen buttons.
 |---|---|
 | `index.html`, `css/` | Page, menus and HUD |
 | `js/game.js` | Game loop, menus, conditions, timing and rival |
+| `js/lang.js` | Finnish texts and the language switch. English texts stay where they are used and work as the keys |
 | `js/physics.js` | Car physics and the computer driver |
 | `js/track.js`, `js/road.js` | Track geometry: the circuit, and the Pinsiö road that extends it |
 | `js/world.js`, `js/country.js` | Scenery: Ahvenisto, and the Pinsiö fields, farms and forest |

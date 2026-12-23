@@ -114,7 +114,7 @@ const prelude = () => {
     await fetch('/__save?n=' + encodeURIComponent(n), { method: 'POST', body: b });
   };
   window.boot = async (o = {}) => {
-    localStorage.setItem('ahv.opt', JSON.stringify({ track: 1, cond: 0, quality: 2, laps: 1, livery: 0, cam: 0, vol: 0, ...o }));
+    localStorage.setItem('ahv.opt', JSON.stringify({ lang: 'en', track: 1, cond: 0, quality: 2, laps: 1, livery: 0, cam: 0, vol: 0, ...o }));
     while (!window.ready && !window.failed) await wait(50);
     if (window.failed) throw new Error('the game did not start: ' + window.failed);
     return window.game;
