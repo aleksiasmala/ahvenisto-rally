@@ -26,16 +26,16 @@
     step(dt, inp) { const n = Math.max(1, Math.round(dt * 480)), h = dt / n; this.hit *= Math.exp(-dt * 8); for (let i = 0; i < n; i++) this.sub(h, inp); }
     sub(h, inp) {
       const r = this.R, v = this.v, w = this.w, t = this.t; const fwd = this.fwd, sideR = -(v.x * r.xx + v.y * r.xy + v.z * r.xz), av = Math.abs(fwd);
-      // ---- controls. inp.steer: + right
+      // ---- controls. inp.steer: + right. inp.aid: analog steering that still gets the help meant for keys and buttons
       const S0 = this.tab[t.surf], sg = fwd < -0.5 ? -1 : 1, beta = av > 4 ? Math.atan2(sideR, Math.max(av, 1)) : 0; // + = sliding to the right
-      const dig = !inp.analog, hbk = inp.hb ? 1 : 0; const rate = dig ? lerp(7.5, 4.2, clamp((av - 6) / 34, 0, 1)) : 12; const tgt = clamp(inp.steer, -1, 1); this.si += clamp(tgt - this.si, -rate * h * (Math.abs(tgt) < Math.abs(this.si) || tgt * this.si < 0 ? 1.9 : 1), rate * h * (Math.abs(tgt) < Math.abs(this.si) || tgt * this.si < 0 ? 1.9 : 1));
+      const dig = !inp.analog, aid = dig || inp.aid, hbk = inp.hb ? 1 : 0; const rate = dig ? lerp(7.5, 4.2, clamp((av - 6) / 34, 0, 1)) : 12; const tgt = clamp(inp.steer, -1, 1); this.si += clamp(tgt - this.si, -rate * h * (Math.abs(tgt) < Math.abs(this.si) || tgt * this.si < 0 ? 1.9 : 1), rate * h * (Math.abs(tgt) < Math.abs(this.si) || tgt * this.si < 0 ? 1.9 : 1));
       const si = this.si, geo = av * 0.255, grip = (9.81 * S0.mu * 1.16) / Math.max(av, 2); let wt = Math.min(2.5, geo, grip) * (1 + hbk * 0.55); // the turn rate a full key press asks for
       this.wd = -si * wt * sg; if (sg > 0 && av > 5) { const lim = [0.24, 0.46, 0.46][t.surf] + hbk * 0.5, ab = Math.abs(beta); if (beta * si < 0) this.wd *= 1 - clamp((ab - lim) / 0.22, 0, 1); this.wd -= beta * (this.assist ? 2.6 : 1.0) * (1 - Math.min(1, Math.abs(si) * 1.4)) * (1 - hbk); }
-      if (dig && this.assist && fwd > 8 && Math.abs(tgt) < 0.05 && this.d < 4) { const sa = this.s + 4 + fwd * 0.3, tx = t.at(t.tx, sa), tz = t.at(t.tz, sa), n = Math.hypot(r.zx, r.zz) || 1, e = (r.zz * -tx + r.zx * tz) / n; if (Math.abs(e) < 0.35) this.wd -= clamp(e * 1.4, -0.16, 0.16); } // hands off: drift gently back in line with the road
+      if (aid && this.assist && fwd > 8 && Math.abs(tgt) < 0.05 && this.d < 4) { const sa = this.s + 4 + fwd * 0.3, tx = t.at(t.tx, sa), tz = t.at(t.tz, sa), n = Math.hypot(r.zx, r.zz) || 1, e = (r.zz * -tx + r.zx * tz) / n; if (Math.abs(e) < 0.35) this.wd -= clamp(e * 1.4, -0.16, 0.16); } // hands off: drift gently back in line with the road
       let want = si * clamp((2.6 * wt) / Math.max(av, 4) + S0.pk * 0.8, 0.1, 0.66) * (av < 4 ? 1.1 : 1); if (fwd > 5) want += clamp(beta, -0.6, 0.6) * (this.assist ? 0.8 : 0.45);
       want = clamp(want, -0.68, 0.68); this.steer += clamp(want - this.steer, -7 * h, 7 * h);
       let thr = clamp(inp.thr, 0, 1), brk = clamp(inp.brk, 0, 1); const hb = hbk;
-      if (this.assist && !inp.analog && !inp.rev && fwd > 9) { if (!this.vs) { const m = this.tab[t.surf].mu; this.vs = t.speeds(m * 9.0 / 9.81, [6.6, 4.8, 3.9][t.surf], m * 6.6, 58); } const x = fwd / Math.min(t.at(this.vs, this.s + 2), t.at(this.vs, this.s + fwd * 0.2)); if (x > 1.05) thr *= clamp(1 - (x - 1.05) / 0.08, 0.15, 1); if (x > 1.16 && !hb) brk = Math.max(brk, clamp((x - 1.16) * 3, 0, 0.45)); } this.thr = thr; this.brk = brk;
+      if (this.assist && aid && !inp.rev && fwd > 9) { if (!this.vs) { const m = this.tab[t.surf].mu; this.vs = t.speeds(m * 9.0 / 9.81, [6.6, 4.8, 3.9][t.surf], m * 6.6, 58); } const x = fwd / Math.min(t.at(this.vs, this.s + 2), t.at(this.vs, this.s + fwd * 0.2)); if (x > 1.05) thr *= clamp(1 - (x - 1.05) / 0.08, 0.15, 1); if (x > 1.16 && !hb) brk = Math.max(brk, clamp((x - 1.16) * 3, 0, 0.45)); } this.thr = thr; this.brk = brk;
       // ---- engine and gearbox
       let om = 0; for (const a of this.wh) om += a.om; om /= 4; const rev = this.gear < 0; const ratio = (rev ? -3.2 : GEAR[this.gear] || 0) * FINAL; let rpmW = Math.abs(om * ratio) * 9.549;
       if (this.shift > 0) this.shift -= h; else if (this.auto) {

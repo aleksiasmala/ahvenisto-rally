@@ -35,7 +35,11 @@ Then open http://localhost:8000. You need a browser with WebGL2 and an internet 
 | Pause | Esc | |
 | Shift, manual gearbox | Q / E | Shoulder buttons |
 
-Touch screens get on-screen buttons.
+Touch screens have three ways to steer. Choose one in the menu or during a pause; the game remembers it.
+
+- **Buttons**: arrows and pedals on the screen
+- **Stick**: press the circle and slide the finger up for throttle, down for brake and sideways to steer
+- **Tilt**: hold the phone sideways and turn it like a steering wheel, with the pedals under your thumbs. Browsers give tilt readings only to pages opened over HTTPS
 
 ## Files
 
@@ -45,6 +49,7 @@ Touch screens get on-screen buttons.
 | `js/game.js` | Game loop, menus, conditions, timing and rival |
 | `js/lang.js` | Finnish texts and the language switch. English texts stay where they are used and work as the keys |
 | `js/physics.js` | Car physics and the computer driver |
+| `js/touch.js` | Touch controls: buttons, stick and tilt |
 | `js/track.js`, `js/road.js` | Track geometry: the circuit, and the Pinsiö road that extends it |
 | `js/world.js`, `js/country.js` | Scenery: Ahvenisto, and the Pinsiö fields, farms and forest |
 | `js/flora.js` | Trees, grass and flowers |

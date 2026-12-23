@@ -22,6 +22,11 @@ const visible = () => $('menu').innerText;
 
 document.querySelector('details').open = true;
 await look('menu, Ahvenisto');
+document.body.classList.add('touch');
+g.tiltNote(true);
+await look('menu, touch');
+g.tiltNote(false);
+document.body.classList.remove('touch');
 const fi = visible();
 $('lang-en').click();
 const en = visible();
@@ -49,9 +54,14 @@ const box = (e) => {
 };
 document.body.classList.add('touch');
 const over = (a, b) => a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom;
-const fixed = [...document.querySelectorAll('#notes li, #notes li.now i, #map path, .pads button, .tools button')].filter((e) => e.getClientRects().length);
-for (const l of ['fi', 'en']) {
+for (const [l, ctl] of ['fi', 'en'].flatMap((l) => ['buttons', 'stick', 'tilt'].map((c) => [l, c]))) {
   L.set(l);
+  g.touch.setMode(ctl);
+  const fixed = [...document.querySelectorAll('#notes li, #notes li.now i, #map path, .pads button, #stick, .tools button')].filter((e) => e.getClientRects().length);
+  const pads = fixed.filter((e) => e.closest('.pads'));
+  for (const p of pads)
+    for (const e of [...document.querySelectorAll('#map path, #spd, #gear, #rev, .tools button'), ...pads])
+      if (e !== p && over(p.getBoundingClientRect(), e.getBoundingClientRect())) await fail(`${l}, ${ctl}: ${p.dataset.t || p.id} runs over ${e.id || e.closest('[id]').id}`);
   g.msg(L.tr('Recovered, +3 seconds'));
   $('h-delta').textContent = L.tr('Split {0}', 1) + '  −12,34';
   $('h-bl').textContent = L.tr('Your best');
@@ -60,6 +70,7 @@ for (const l of ['fi', 'en']) {
       if (over(box($(id)), e.getBoundingClientRect())) await fail(`${l}: #${id} runs over ${e.closest('[id]').id || 'a button'} "${e.textContent.trim()}"`);
 }
 L.set('fi');
+g.touch.setMode('buttons');
 document.body.classList.remove('touch');
 // every pace note of the stage, and the messages that a normal start does not show
 for (const n of g.track.notes) {
@@ -86,6 +97,11 @@ for (const touch of [true, false]) {
 }
 g.togglePause();
 await look('pause');
+document.body.classList.add('touch');
+g.tiltNote(true);
+await look('pause, touch');
+g.tiltNote(false);
+document.body.classList.remove('touch');
 g.togglePause();
 
 // the result page with each medal
@@ -107,7 +123,7 @@ for (const [medal, k] of [
 console.log($('result').innerText.replace(/\s*\n\s*/g, ' | '));
 
 // texts that are no longer used anywhere
-const source = (await Promise.all(['index.html', 'js/game.js', 'js/world.js'].map((f) => fetch(f).then((r) => r.text()))))
+const source = (await Promise.all(['index.html', 'js/game.js', 'js/touch.js', 'js/world.js'].map((f) => fetch(f).then((r) => r.text()))))
   .join('\n')
   .replace(/&shy;/g, '\u00ad');
 const words = L.keys.filter((k) => !source.includes(k) && !/ needs \{0\}$/.test(k));

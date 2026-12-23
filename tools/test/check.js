@@ -1,4 +1,4 @@
-// Run every pass/fail check: rival laps, clear road, sound levels, menu switching, Finnish texts and a full stage on both tracks in all conditions. About two minutes.
+// Run every pass/fail check: rival laps, clear road, sound levels, menu switching, touch steering, Finnish texts and a full stage on both tracks in all conditions. About two minutes.
 const { spawn } = require('child_process'),
   path = require('path');
 const run = (label, file, ...a) =>
@@ -22,6 +22,7 @@ const page = (label, name, args, ...a) =>
     () => page('clear road, Ahvenisto', 'clear', { track: 0 }),
     () => page('clear road, Pinsiö', 'clear', { track: 1 }),
     () => page('sound levels', 'sound', {}),
+    () => page('touch steering', 'touch', {}),
   );
   await batch(
     () => page('menu and track switching', 'switch', {}, '--timeout', '100'),
@@ -31,6 +32,7 @@ const page = (label, name, args, ...a) =>
     () => page('Finnish, small phone sideways', 'lang', {}, '--size', '700x440'),
   );
   for (const track of [0, 1]) await batch(...[0, 1, 2, 3].map((cond) => () => page('full stage', 'drive', { track, cond })));
+  await batch(...['stick', 'tilt'].flatMap((ctl) => [0, 1].map((track) => () => page('full stage, ' + ctl, 'drive', { track, cond: track, ctl }))));
   console.log(failed ? `\n${failed} checks failed` : '\nAll checks passed');
   process.exit(failed ? 1 : 0);
 })();
