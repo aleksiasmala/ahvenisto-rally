@@ -6,8 +6,8 @@
     res: [80, 90, 100, 100, 100], // resolution, percent of the screen's own (of its first dpr times as many pixels)
     dpr: [1, 1, 1.5, 2, 2],
     hold: [1, 1, 1, 1, 0], // lower the resolution when the frame rate drops
-    msaa: [0, 4, 4, 4, 4], taa: [0, 1, 1, 1, 1], shp: [100, 160, 160, 180, 200], blur: [100, 100, 100, 100, 100], dof: [1, 1, 1, 1, 1],
-    far: [380, 1200, 2400, 4000, 4000], mid: [0, 0, 0, 0, 480], near: [0, 26, 48, 72, 120], gr: [16, 26, 40, 55, 130], // metres: all trees, simple 3D trees, full 3D trees, grass
+    msaa: [0, 0, 0, 0, 4], taa: [0, 1, 1, 1, 1], shp: [100, 160, 160, 180, 200], blur: [100, 100, 100, 100, 100], dof: [1, 1, 1, 1, 1],
+    far: [380, 1200, 2400, 4000, 4000], mid: [0, 0, 0, 0, 480], near: [0, 26, 48, 72, 120], gr: [16, 26, 100, 115, 130], // metres: all trees, simple 3D trees, full 3D trees, grass
     dens: [38, 70, 100, 125, 150], rel: [0, 1, 1, 1, 2], fine: [0, 1, 1, 1, 1],
     shd: [420, 420, 420, 1460, 1460], shr: [2048, 2048, 2048, 2048, 4096], soft: [0, 0, 1, 1, 2], con: [0, 0, 0, 1, 1], shu: [0, 0, 0, 0, 1], // shadows: reach in metres, map size, soft edges, contact shadows, frequent updates
     ao: [0, 1, 1, 2, 3], can: [0, 0, 0, 1, 1], vol: [0, 2, 2, 2, 2], air: [0, 1, 1, 1, 1], env: [0, 0, 1, 1, 1],
@@ -26,7 +26,7 @@
     ['Picture', [
       { k: 'res', n: 'Resolution', t: '', r: [50, 200, 10], u: '%', heavy: v => v > 100 },
       { k: 'hold', n: 'Adaptive resolution', t: 'Lowers the resolution when the frame rate drops', o: SW },
-      { k: 'msaa', n: 'Edge smoothing (MSAA)', o: [[0, 'Off'], [2, '2×'], [4, '4×']] },
+      { k: 'msaa', n: 'Edge smoothing (MSAA)', o: [[0, 'Off'], [2, '2×'], [4, '4×']], heavy: v => v > 0 },
       { k: 'taa', n: 'Smoothing over time (TAA)', t: 'Edges and leaves stay steady in motion', o: SW },
       { k: 'shp', n: 'Sharpening', r: [0, 200, 10], u: '%' },
       { k: 'blur', n: 'Motion blur', r: [0, 150, 10], u: '%' },
