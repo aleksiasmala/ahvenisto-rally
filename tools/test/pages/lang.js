@@ -5,7 +5,7 @@ const g = await boot({ track: 0, cond: 0, quality: 0, laps: 2, lang: 'fi' });
 const look = async (where) => {
   if (L.missing.size) await fail(`${where}: no Finnish for ${[...L.missing].join(' | ')}`);
   L.missing.clear();
-  for (const e of document.querySelectorAll('button, .tile *, .seg span, #tracks *, dt, dd, h2, #notes b, #notes span, #notes i, #r-next, #r-sub, #lap')) {
+  for (const e of document.querySelectorAll('button, .tile *, .seg span, .set *, .hint, #look h3, #tracks *, dt, dd, h2, #notes b, #notes span, #notes i, #r-next, #r-sub, #lap')) {
     if (!e.offsetParent || e.closest('svg')) continue;
     const r = e.getBoundingClientRect();
     if (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline')
@@ -27,6 +27,16 @@ g.tiltNote(true);
 await look('menu, touch');
 g.tiltNote(false);
 document.body.classList.remove('touch');
+// the graphics panel, with the player's own level and every "heavy" mark showing
+g.panel.set('res', 200, true);
+await g.work;
+$('adv').click();
+for (const e of document.querySelectorAll('.set em')) e.hidden = false;
+await look('graphics panel');
+$('lk-close').click();
+$('q-0').click();
+await g.work;
+await look('menu, own graphics');
 const fi = visible();
 $('lang-en').click();
 const en = visible();
@@ -129,7 +139,7 @@ for (const [medal, k] of [
 console.log($('result').innerText.replace(/\s*\n\s*/g, ' | '));
 
 // texts that are no longer used anywhere
-const source = (await Promise.all(['index.html', 'js/game.js', 'js/touch.js', 'js/world.js'].map((f) => fetch(f).then((r) => r.text()))))
+const source = (await Promise.all(['index.html', 'js/game.js', 'js/look.js', 'js/touch.js', 'js/world.js'].map((f) => fetch(f).then((r) => r.text()))))
   .join('\n')
   .replace(/&shy;/g, '\u00ad');
 const words = L.keys.filter((k) => !source.includes(k) && !/ needs \{0\}$/.test(k));

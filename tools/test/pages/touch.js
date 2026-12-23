@@ -23,7 +23,7 @@ for (const [what, beta, gamma, turned, want] of [
 // ---- no sensor: the buttons come back and the player is told
 $('ct-tilt').click();
 if (g.opt.ctl !== 'tilt') await fail('tilt was not chosen');
-await wait(1600);
+for (let i = 0; i < 100 && g.opt.ctl === 'tilt'; i++) await wait(50);
 if (g.opt.ctl !== 'buttons' || g.touch.mode !== 'buttons') await fail('the buttons did not come back without a sensor');
 if (document.querySelector('#menu .tiltnote').hidden) await fail('no word about the missing sensor');
 
