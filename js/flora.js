@@ -7,6 +7,17 @@
   const b64 = s => { const a = atob(s), u = new Uint8Array(a.length); for (let i = 0; i < a.length; i++) u[i] = a.charCodeAt(i); return u.buffer; };
   const inst = (attrs, ix) => { const g = new THREE.InstancedBufferGeometry(); for (const k in attrs) g.setAttribute(k, new THREE.Float32BufferAttribute(attrs[k][0], attrs[k][1])); g.setIndex(ix); return g; };
 
+  // the plant cells in range and in view, nearest first. There can be tens of thousands of cells to go through many times a second, so their places are kept as plain numbers
+  class Cells {
+    constructor(list) { this.list = list; this.p = new Float32Array(list.length * 3); this.key = new Float64Array(list.length); this.out = []; list.forEach((q, i) => this.p.set([q.x, q.y, q.z], i * 3)); }
+    // from cam up to range; those farther than near only if a ball of radius r, moved by (ox, oy, oz) from the cell, is in view
+    pick(cam, fr, range, near, r, ox, oy, oz) {
+      const P = this.p, K = this.key, out = this.out, F = fr.planes.map(({ normal: n, constant: c }) => [n.x, n.y, n.z, c + n.x * ox + n.y * oy + n.z * oz + r]), R2 = range * range, N2 = near * near; let n = 0;
+      next: for (let i = 0, k = 0; k < P.length; i++, k += 3) { const x = P[k], z = P[k + 2], dx = x - cam.x, dz = z - cam.z, d = dx * dx + dz * dz; if (d > R2) continue; if (d > N2) { const y = P[k + 1]; for (let j = 0; j < 6; j++) { const f = F[j]; if (f[0] * x + f[1] * y + f[2] * z + f[3] < 0) continue next; } } K[n++] = Math.floor(Math.sqrt(d) * 64) * 1048576 + i; } // distance and number in one, so that sorting needs no function
+      K.subarray(0, n).sort(); out.length = n; for (let j = 0; j < n; j++) { const q = (out[j] = this.list[K[j] % 1048576]), dx = q.x - cam.x, dz = q.z - cam.z; q.D = Math.sqrt(dx * dx + dz * dz); } return out;
+    }
+  }
+
   // ---- trees ------------------------------------------------------------------------------------
   // simple: two cards for each twig, a coarse trunk and only the stoutest branches
   function treeGeo(d, info, sap, simple) {
@@ -74,13 +85,15 @@
     room(max) { if (this.max >= max) return; this.max = max; const g = this.geo, buf = (this.buf = new THREE.InstancedInterleavedBuffer(new Float32Array(max * 8), 8)); g.dispose(); buf.setUsage(THREE.DynamicDrawUsage); g.setAttribute('iP', new THREE.InterleavedBufferAttribute(buf, 4, 0)); g.setAttribute('iR', new THREE.InterleavedBufferAttribute(buf, 4, 4)); g.instanceCount = 0; }
     add(x, y, z, h, yaw, tint, dry, sp) { const C = this.C, k = Math.floor(x / C) * 65536 + Math.floor(z / C); let q = this.cells.get(k); if (!q) this.cells.set(k, (q = { x: (Math.floor(x / C) + 0.5) * C, z: (Math.floor(z / C) + 0.5) * C, y, d: [] })); q.d.push(x, y, z, h, yaw, tint, dry, sp); }
     // cells planted only when they first come near: gen(cell) returns the plants
-    lazy(cells, gen) { this.gen = gen; this.list = cells; return this; }
+    lazy(cells, gen) { this.gen = gen; this.grown = new Set(); this.index = new Cells(cells); return this; }
     // far cells draw only their first plants, so the order must not follow the ground
     mix(d) { let s = 7919; for (let i = d.length / 8 - 1; i > 0; i--) { s = (s * 16807) % 2147483647; const j = s % (i + 1); for (let e = 0; e < 8; e++) { const v = d[i * 8 + e]; d[i * 8 + e] = d[j * 8 + e]; d[j * 8 + e] = v; } } return d; }
-    done() { this.list = [...this.cells.values()]; for (const q of this.list) q.d = new Float32Array(q.d); return this; }
-    update(cam, fr, R) { const L = [], s = new THREE.Sphere(); for (const q of this.list) { const D = Math.hypot(q.x - cam.x, q.z - cam.z); if (D > R + 5) { if (this.gen && D > R * 2.5) q.d = null; continue; } s.center.set(q.x, q.y, q.z); s.radius = 6; if (D > 9 && !fr.intersectsSphere(s)) continue; if (!q.d) q.d = this.mix(this.gen(q)); q.D = D; L.push(q); } L.sort((a, b) => a.D - b.D); const A = this.buf.array; let o = 0; for (const q of L) { const n = Math.ceil((q.d.length / 8) * (R > 60 ? Math.min(1, (R * 0.215) / Math.max(1, q.D)) : q.D < 13 ? 1 : q.D < 24 ? 0.62 : 0.36)) * 8; if (o + n > A.length) break; A.set(n < q.d.length ? q.d.subarray(0, n) : q.d, o); o += n; } this.geo.instanceCount = o / 8; this.buf.clearUpdateRanges(); this.buf.addUpdateRange(0, o); this.buf.needsUpdate = true; }
+    done() { this.gen = null; const list = [...this.cells.values()]; for (const q of list) q.d = new Float32Array(q.d); this.index = new Cells(list); return this; }
+    update(cam, fr, R) {
+      const L = this.index.pick(cam, fr, R + 5, 9, 6, 0, 0, 0); if (this.gen) { for (const q of this.grown) if ((q.x - cam.x) ** 2 + (q.z - cam.z) ** 2 > R * R * 6.25) { q.d = null; this.grown.delete(q); } for (const q of L) if (!q.d) { q.d = this.mix(this.gen(q)); this.grown.add(q); } }
+      const A = this.buf.array; let o = 0; for (const q of L) { const n = Math.ceil((q.d.length / 8) * (R > 60 ? Math.min(1, (R * 0.215) / Math.max(1, q.D)) : q.D < 13 ? 1 : q.D < 24 ? 0.62 : 0.36)) * 8; if (o + n > A.length) break; A.set(n < q.d.length ? q.d.subarray(0, n) : q.d, o); o += n; } this.geo.instanceCount = o / 8; this.buf.clearUpdateRanges(); this.buf.addUpdateRange(0, o); this.buf.needsUpdate = true; }
   }
   // cow parsley, lupin and buttercup along the ditches: thin stems and small heads
   function flowerGeo() { let sd = 313; const R = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }; const P = [], S = [], B = [], I = []; for (let b = 0; b < 5; b++) { const a = R() * 6.283, r = 0.05 + R() * 0.24, x = Math.cos(a) * r, z = Math.sin(a) * r, h = 0.62 + R() * 0.38, f = R() * 6.283, lx = (R() - 0.5) * 0.12, lz = (R() - 0.5) * 0.12, hs = R() * 0.85; let k = P.length / 3; for (const t of [0, 1]) for (const s of [-1, 1]) { P.push(x + lx * t, h * t, z + lz * t); S.push(Math.cos(f) * 0.004 * s, Math.sin(f) * 0.004 * s); B.push(t, hs); } I.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); for (let q = 0; q < 8; q++) { const A = q * 2.4 + R(), rr = q ? 0.022 + 0.034 * Math.sqrt(q / 8) : 0, X = x + lx + Math.cos(A) * rr, Z = z + lz + Math.sin(A) * rr, Y = h + 0.012 - rr * 0.35 + R() * 0.012, w = 0.011 + R() * 0.006; k = P.length / 3; for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { P.push(X + u * w, Y + (u + v) * 0.002, Z + v * w); S.push(0, 0); B.push(1.6, hs); } I.push(k, k + 1, k + 2, k, k + 2, k + 3); } } return inst({ position: [P, 3], aS: [S, 2], aB: [B, 2] }, I); }
-  window.FloraLib = { cover, farShadow, farSpan: v => { wide = v; }, NearTrees, Grass, load: async () => (await fetch('data/trees.json')).json() };
+  window.FloraLib = { Cells, cover, farShadow, farSpan: v => { wide = v; }, NearTrees, Grass, load: async () => (await fetch('data/trees.json')).json() };
 })();

@@ -6,7 +6,9 @@
   const sstep = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
   // cheap value noise
   const hash = (i, j) => { let h = (i * 374761393 + j * 668265263) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
-  const noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y); let u = x - i, v = y - j; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); return lerp(lerp(hash(i, j), hash(i + 1, j), u), lerp(hash(i, j + 1), hash(i + 1, j + 1), u), v); };
+  // the same as hash() of the four corners around the point, with the products shared: this is called more than anything else
+  const mixh = h => { h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  const noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y); let u = x - i, v = y - j; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); const h = (Math.imul(i, 374761393) + Math.imul(j, 668265263)) | 0, a = mixh(h), b = mixh((h + 374761393) | 0), c = mixh((h + 668265263) | 0), d = mixh((h + 1043026656) | 0), e = a + (b - a) * u; return e + (c + (d - c) * u - e) * v; };
   const fbm = (x, y) => noise(x, y) * 0.55 + noise(x * 2.1 + 7, y * 2.1 - 3) * 0.3 + noise(x * 4.3 - 5, y * 4.3 + 11) * 0.15;
   const inPoly = (p, x, z) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const a = p[i], b = p[j]; if ((a[1] > z) !== (b[1] > z) && x < ((b[0] - a[0]) * (z - a[1])) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
 
@@ -40,15 +42,15 @@
     }
     // project onto the centreline near a known s; out = {s, l, hw}
     project(x, z, hint, out) {
-      let i = this.w(Math.round(hint)), b = 1e9, bi = i;
-      for (let k = -12; k <= 12; k++) { const j = this.w(i + k), dx = x - this.x[j], dz = z - this.z[j], d = dx * dx + dz * dz; if (d < b) { b = d; bi = j; } }
+      const N = this.N, PX = this.x, PZ = this.z; let i = this.w(Math.round(hint)), b = 1e9, bi = i;
+      for (let k = i - 12; k <= i + 12; k++) { const j = k < 0 ? k + N : k >= N ? k - N : k, dx = x - PX[j], dz = z - PZ[j], d = dx * dx + dz * dz; if (d < b) { b = d; bi = j; } }
       if (b > 40 && (bi === this.w(i - 12) || bi === this.w(i + 12))) { for (let k = -60; k <= 60; k++) { const j = this.w(i + k), dx = x - this.x[j], dz = z - this.z[j], d = dx * dx + dz * dz; if (d < b) { b = d; bi = j; } } }
       const dx = x - this.x[bi], dz = z - this.z[bi], a = clamp(dx * this.tx[bi] + dz * this.tz[bi], -0.7, 0.7);
-      let s = bi + a; const i0 = Math.floor(s), f = s - i0, p = this.w(i0), q = this.w(i0 + 1);
+      const s = bi + a, i0 = Math.floor(s), f = s - i0, p = i0 < 0 ? i0 + N : i0 >= N ? i0 - N : i0, q = p + 1 < N ? p + 1 : 0;
       const cx = lerp(this.x[p], this.x[q], f), cz = lerp(this.z[p], this.z[q], f), tx = lerp(this.tx[p], this.tx[q], f), tz = lerp(this.tz[p], this.tz[q], f);
       out.s = s < 0 ? s + this.N : s >= this.N ? s - this.N : s; out.l = -(x - cx) * tz + (z - cz) * tx; out.i = p; out.j = q; out.f = f; out.hw = lerp(this.hw[p], this.hw[q], f); return out;
     }
-    at(arr, s) { const i = Math.floor(s), f = s - i; return lerp(arr[this.w(i)], arr[this.w(i + 1)], f); }
+    at(arr, s) { const i = Math.floor(s), f = s - i; if (i >= 0 && i + 1 < this.N) { const a = arr[i]; return a + (arr[i + 1] - a) * f; } return lerp(arr[this.w(i)], arr[this.w(i + 1)], f); }
     pos(s, l, o = {}) { const x = this.at(this.x, s), z = this.at(this.z, s), tx = this.at(this.tx, s), tz = this.at(this.tz, s); o.x = x - tz * l; o.z = z + tx * l; o.tx = tx; o.tz = tz; o.y = this.roadY(s, l); return o; }
     // small-scale roughness, depends on the surface that is laid down
     micro(s, l) {
@@ -98,15 +100,22 @@
     distAt(x, z) { const i = clamp(Math.round(x - this.gx0), 0, this.gw - 1), j = clamp(Math.round(z - this.gz0), 0, this.gh - 1); return this.dist[j * this.gw + i]; }
 
     // what is under a point: height, normal, surface kind. hint = last known s
-    query(x, z, hint, o) {
-      this.project(x, z, hint, o); const d = Math.abs(o.l) - o.hw; o.d = d;
+    query(x, z, hint, o) { return this.slope(x, z, this.level(x, z, hint, o)); }
+    // only the place on the road and the height: enough for points that are likely to be in the air
+    level(x, z, hint, o) {
+      this.project(x, z, hint, o); const d = Math.abs(o.l) - o.hw; o.d = d; if (d >= 0.9) { o.y = this.ground(x, z); return o; }
+      const y = this.roadY(o.s, o.l); o.y = d > 0 ? lerp(y, this.ground(x, z), sstep(0, 0.9, d)) : y; return o;
+    }
+    // the rest, for a point that level() has just been asked about
+    slope(x, z, o) {
+      const d = o.d;
       if (d < 0.9) {
-        const s = o.s, l = o.l, y = this.roadY(s, l); const e = 0.35, ys = (this.roadY(s + e, l) - this.roadY(s - e, l)) / (2 * e), yl = (this.roadY(s, l + e) - this.roadY(s, l - e)) / (2 * e);
+        const s = o.s, l = o.l, e = 0.35, ys = (this.roadY(s + e, l) - this.roadY(s - e, l)) / (2 * e), yl = (this.roadY(s, l + e) - this.roadY(s, l - e)) / (2 * e);
         const tx = lerp(this.tx[o.i], this.tx[o.j], o.f), tz = lerp(this.tz[o.i], this.tz[o.j], o.f); const gx = ys * tx - yl * tz, gz = ys * tz + yl * tx, m = 1 / Math.sqrt(gx * gx + gz * gz + 1);
-        const g = d > 0 ? this.ground(x, z) : 0, b = sstep(0, 0.9, d); o.y = d > 0 ? lerp(y, g, b) : y; o.nx = -gx * m; o.ny = m; o.nz = -gz * m; o.kind = d < 0 ? this.surf : 3; return o;
+        o.nx = -gx * m; o.ny = m; o.nz = -gz * m; o.kind = d < 0 ? this.surf : 3; return o;
       }
-      const e = 0.6; const y = this.ground(x, z), gx = (this.ground(x + e, z) - this.ground(x - e, z)) / (2 * e), gz = (this.ground(x, z + e) - this.ground(x, z - e)) / (2 * e), m = 1 / Math.sqrt(gx * gx + gz * gz + 1);
-      o.y = y; o.nx = -gx * m; o.ny = m; o.nz = -gz * m; o.kind = d < 2 ? 3 : this.surf === 2 ? 5 : 4; return o;
+      const e = 0.6, gx = (this.ground(x + e, z) - this.ground(x - e, z)) / (2 * e), gz = (this.ground(x, z + e) - this.ground(x, z - e)) / (2 * e), m = 1 / Math.sqrt(gx * gx + gz * gz + 1);
+      o.nx = -gx * m; o.ny = m; o.nz = -gz * m; o.kind = d < 2 ? 3 : this.surf === 2 ? 5 : 4; return o;
     }
 
     // minimum-curvature style line inside the road
