@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ahvenisto Rally</title>
-<meta name="claude:search" content="A 3D rally driving game on the real layout of the Ahvenisto motor circuit in Hämeenlinna, Finland. The player drives timed stages on gravel, dry asphalt, night rain or snow against a rival ghost, in a modern rally car, a Group B style turbo car or a rear-wheel-drive Group 4 style car, with pace notes, replays and medals. Photographic forest, dust, wet reflections and low sun, in the style of a console racing or WRC game. Keyboard, gamepad and touch.">
+<meta name="claude:search" content="A 3D rally driving game on the real layout of the Ahvenisto motor circuit in Hämeenlinna, Finland, on village roads in Pinsiö and on random tracks made from a seed. The player drives timed stages on gravel, dry asphalt, night rain or snow against a rival ghost, in a modern rally car, a Group B style turbo car or a rear-wheel-drive Group 4 style car, with pace notes, replays and medals. Photographic forest, dust and low sun, in the style of a console racing or WRC game. Keyboard, gamepad and touch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600&family=Saira+Semi+Condensed:wght@600;700;800;900&display=swap">
@@ -25,7 +25,11 @@
 <section id="menu" hidden>
   <header>
     <div><h1>Ahvenisto Rally</h1><p id="m-text"></p>
-      <div id="tracks" role="group" aria-label="Track"></div></div>
+      <div id="tracks" role="group" aria-label="Track"></div>
+      <div id="seeds" hidden>
+        <form id="seed-form"><label for="seed">Seed</label><input id="seed" type="text" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go"><button id="seed-open">Open</button><button type="button" id="seed-new">New random track</button></form>
+        <div id="past" hidden><span>Driven before</span><div id="past-list" role="group" aria-label="Driven before"></div></div>
+      </div></div>
     <div class="side">
       <div class="seg" data-opt="lang" role="group" aria-label="Language"><button data-v="fi" id="lang-fi" lang="fi">Suomi</button><button data-v="en" id="lang-en" lang="en">English</button></div>
       <svg id="mm" viewBox="0 0 200 168" aria-hidden="true"></svg>
@@ -108,6 +112,7 @@
 <script src="js/flora.js"></script>
 <script src="js/world.js"></script>
 <script src="js/road.js"></script>
+<script src="js/stage.js"></script>
 <script src="js/country.js"></script>
 <script src="js/car.js"></script>
 <script src="js/classics.js"></script>

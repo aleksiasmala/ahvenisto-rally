@@ -11,6 +11,8 @@
     '2.8 km circuit': '2,8 km moottorirata', '6.0 km village road': '6,0 km kylätietä',
     'The full circuit at Hämeenlinna, driven against the clock.': 'Koko Hämeenlinnan moottorirata kelloa vastaan.',
     'Virtasentie, Rajalantie and Pinsiöntie: real gravel roads between the fields and farms of Pinsiö.': 'Virtasentie, Rajalantie ja Pinsiöntie: oikeita sorateitä Pinsiön peltojen ja maatilojen keskellä.',
+    'Random track': 'Arvottu rata', 'From a seed': 'Siemenluvusta', 'Drawing new roads': 'Piirretään uusia teitä', 'Seed': 'Siemenluku', 'Open': 'Avaa', 'New random track': 'Arvo uusi rata', 'Driven before': 'Aiemmin ajetut',
+    'Invented gravel roads around the village of {0}: {1}, {2} and {3}. The same seed always gives the same track.': 'Keksittyjä sorateitä kylässä nimeltä {0}: {1}, {2} ja {3}. Sama siemenluku antaa aina saman radan.',
     'Midsummer gravel': 'Juhannuksen sora', 'July tarmac': 'Heinäkuun asfaltti', 'July gravel': 'Heinäkuun sora', 'October night rain': 'Lokakuun yösade', 'January snow': 'Tammikuun lumi',
     'Loose surface, sun on the horizon': 'Irtosoraa, aurinko horisontissa', 'Dry asphalt, the fastest set-up': 'Kuiva asfaltti, nopein keli', 'Standing water, lamps on': 'Vettä radalla, valot päällä', 'Studded tyres, snowbanks both sides': 'Nastarenkaat, lumivallit molemmin puolin',
     'Low sun over uncut hay': 'Matala aurinko heinäpeltojen yllä', 'Dry and dusty, barley turning gold': 'Kuivaa ja pölyistä, ohra kellastuu', 'Wet gravel and no street lights': 'Märkää soraa, ei katuvaloja', 'Ploughed road, white fields': 'Aurattu tie, valkoiset pellot',

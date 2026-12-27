@@ -1,9 +1,10 @@
 # Ahvenisto Rally
 
-A rally game that runs in the browser, on two real Finnish places:
+A rally game that runs in the browser, on two real Finnish places and on any number of invented ones:
 
 - **Ahvenisto**: the 2.8 km motor circuit in Hämeenlinna
 - **Pinsiö**: 6.0 km of gravel village roads (Virtasentie, Rajalantie, Pinsiöntie)
+- **Random track**: about 3 to 6 km of invented gravel roads with their own hills, fields, farms and lakes, drawn from a seed. The same seed always gives the same track, so a track can be driven again or given to a friend. The menu lists the last 40 driven tracks, and every seed has its own best times
 
 Each track can be driven in four conditions: midsummer, July, October night rain and January snow. The game is in English and Finnish; it starts in Finnish if the browser does, and the switch is in the top right corner of the menu.
 
@@ -64,7 +65,8 @@ There are five levels, from Low to Overkill. **Adjust** in the menu and **Advanc
 | `js/physics.js` | Car physics, the table of cars and the computer driver |
 | `js/touch.js` | Touch controls: buttons, stick and tilt |
 | `js/track.js`, `js/road.js` | Track geometry: the circuit, and the Pinsiö road that extends it |
-| `js/world.js`, `js/country.js` | Scenery: Ahvenisto, and the Pinsiö fields, farms and forest |
+| `js/stage.js` | Invents a random track from a seed, in the same form as the Pinsiö data |
+| `js/world.js`, `js/country.js` | Scenery: Ahvenisto, and the fields, farms and forest of Pinsiö and the random tracks |
 | `js/flora.js` | Trees, grass and flowers |
 | `js/gfx.js`, `js/fx.js` | Rendering, dust, spray and weather |
 | `js/look.js` | Graphics settings: what each level sets, and the panel where every setting can be changed |

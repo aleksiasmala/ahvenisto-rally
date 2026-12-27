@@ -1,8 +1,8 @@
 // A keyboard or touch player with a 150 ms reaction time drives a whole stage through the real game loop, with drawing switched off.
-// args: track, cond, car, laps, skill (1 = the rival's line), ctl ('stick' or 'tilt' instead of the keyboard)
+// args: track, seed (of a random track), cond, car, laps, skill (1 = the rival's line), ctl ('stick' or 'tilt' instead of the keyboard)
 const laps = args.laps || 1,
   skill = args.skill || 0.86;
-const g = await boot({ track: args.track ?? 1, cond: args.cond ?? 0, quality: 0, laps, car: args.car || 'modern', ctl: args.ctl || 'buttons' });
+const g = await boot({ track: args.track ?? 1, seed: args.seed, cond: args.cond ?? 0, quality: 0, laps, car: args.car || 'modern', ctl: args.ctl || 'buttons' });
 const pointer = (e, type, x = 0, y = 0) => {
   const r = e.getBoundingClientRect();
   e.dispatchEvent(new PointerEvent(type, { pointerId: 7, bubbles: true, cancelable: true, clientX: r.x + r.width / 2 + x, clientY: r.y + r.height / 2 + y }));
@@ -61,7 +61,7 @@ while (g.state === 'count' || g.state === 'race') {
   if (++n > 60 * 420 * laps) break;
   if (n % 2000 === 0) await wait(0);
 }
-const stage = `${GameLib.CARS[g.opt.car].name}, ${g.T.name}, ${g.C.name}${args.ctl ? ', ' + args.ctl : ''}`;
+const stage = `${GameLib.CARS[g.opt.car].name}, ${g.place}, ${g.C.name}${args.ctl ? ', ' + args.ctl : ''}`;
 if (g.state === 'count' || g.state === 'race') return fail(`${stage}: did not finish, stopped at ${Math.round(g.phys.s)} m`);
 const time = GameLib.fmt(g.time + g.pen),
   rival = GameLib.fmt(g.rival.laps[laps - 1]);

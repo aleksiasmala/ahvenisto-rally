@@ -38,5 +38,6 @@ const rounds = async (buttons) => {
   buttons.forEach((id, i) => count[2 * n + i] > count[n + i] && fail(`${id}: textures grow from ${count[n + i]} to ${count[2 * n + i]}`));
 };
 await rounds(['track-pin', 'track-ahv']);
+await rounds(['track-gen', 'track-pin']);
 await rounds(['cond-gravel', 'cond-snow']);
 await rounds(['car-groupb', 'car-group4', 'car-modern']);

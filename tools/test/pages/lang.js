@@ -2,15 +2,16 @@
 const $ = (id) => document.getElementById(id),
   L = LangLib;
 const g = await boot({ track: 0, cond: 0, quality: 0, laps: 2, lang: 'fi' });
+// the list of driven tracks scrolls sideways, so it may run on past its edge
 const look = async (where) => {
   if (L.missing.size) await fail(`${where}: no Finnish for ${[...L.missing].join(' | ')}`);
   L.missing.clear();
-  for (const e of document.querySelectorAll('button, .tile *, .seg span, .set *, .hint, #look h3, #tracks *, dt, dd, h2, #notes b, #notes span, #notes i, #r-next, #r-sub, #lap')) {
+  for (const e of document.querySelectorAll('button, .tile *, #seeds *, .seg span, .set *, .hint, #look h3, #tracks *, dt, dd, h2, #notes b, #notes span, #notes i, #r-next, #r-sub, #lap')) {
     if (!e.offsetParent || e.closest('svg')) continue;
     const r = e.getBoundingClientRect();
-    if (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline')
+    if (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline' && e.id !== 'past-list')
       await fail(`${where}: "${e.textContent.trim()}" does not fit, ${e.scrollWidth} px in ${e.clientWidth} px`);
-    if (r.right > innerWidth + 1 || r.left < -1) await fail(`${where}: "${e.textContent.trim()}" goes over the edge of the screen`);
+    if ((r.right > innerWidth + 1 || r.left < -1) && !e.closest('#past-list')) await fail(`${where}: "${e.textContent.trim()}" goes over the edge of the screen`);
   }
 };
 const click = async (id) => {
@@ -47,6 +48,14 @@ $('lang-fi').click();
 if (visible() !== fi) await fail('the menu differs after a round trip to English');
 await click('track-pin');
 await look('menu, Pinsiö');
+g.past = ['T1', 'T2', 'AHVENISTO RALLY'].map((seed, i) => ({ seed, name: 'Joutsenkangas', n: 3000 + i }));
+g.opt.seed = 'T21';
+await click('track-gen');
+await look('menu, random track');
+document.body.classList.add('touch');
+await look('menu, random track, touch');
+document.body.classList.remove('touch');
+await click('track-pin');
 // the rest of the walk is in the car with the longest name
 for (const id of ['group4', 'groupb']) {
   await click('car-' + id);
